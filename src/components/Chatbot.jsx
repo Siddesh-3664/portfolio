@@ -1,0 +1,531 @@
+import { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { playClickSound, playSuccessSound } from '../utils/soundFx';
+import { getTotalCareerExperience } from '../utils/experienceCalculator';
+
+const QUICK_PROMPTS = [
+  '👋 Quick summary of Siddesh',
+  '🚗 Automotive IoT at Tata Elxsi',
+  '📡 Telecom SOM at 6D Technologies',
+  '⚡ Bosch Smart Grid & DB migration',
+  '🛠️ Primary tech stack',
+  '📬 How to contact Siddesh',
+];
+
+const KNOWLEDGE_BASE = [
+  {
+    keywords: ['summary', 'who is', 'about', 'intro', 'overview', 'profile', 'siddesh', 'yourself'],
+    response: `**Siddesh Veerappa Chavadi** is a **Software Specialist** based in Bengaluru, India with **${getTotalCareerExperience().totalYearsFormatted} of enterprise experience** (${getTotalCareerExperience().liveDurationString}).
+
+He specializes in:
+• **Automotive Connected Vehicles IoT & FOTA** (Tata Elxsi — 3.2 Years)
+• **Telecom OSS/BSS Service Order Management (SOM)** (6D Technologies — Current)
+• **Smart Grid Cloud & Database Migration** (Intelliswift / Bosch)
+• **Core Stack:** Java, Spring Boot 3.x, Apache Kafka, MQTT, Redis L2 Cache, PostgreSQL, and AWS API Gateway.`
+  },
+  {
+    keywords: ['tata', 'elxsi', 'automotive', 'vehicle', 'fota', 'car', 'ecu', 'connected'],
+    response: `🚗 **Tata Elxsi (Jun 2021 – Aug 2024 • 3.2 Years / 38 Months):**
+Siddesh worked as a **Software Specialist** on the Connected Vehicle Platform IoT project:
+• Engineered **Firmware Over-The-Air (FOTA) trigger APIs** for vehicle ECUs.
+• Integrated **MQTT protocol** for real-time bidirectional cloud-to-vehicle telematics.
+• Designed a **Redis L2 caching layer** achieving sub-millisecond (< 1ms) vehicle state retrieval (99.6% hit ratio).
+• Built asynchronous, decoupled microservice event buses with **Apache Kafka**.`
+  },
+  {
+    keywords: ['6d', 'sixd', 'telecom', 'som', 'oss', 'bss', 'current', 'present', 'service order'],
+    response: `📡 **6D Technologies (Mar 2025 – Present • Current Role):**
+Siddesh is working on the **Telecom Service Order Management (SOM)** core platform:
+• Architecting and scaling high-throughput order lifecycle orchestration engines.
+• Developing microservices using **Java and Spring Boot 3.x**.
+• Implementing **Kafka-based event-driven architecture** for inter-service communication.
+• Designing high-volume REST APIs for order workflows.
+• Leveraging **Devin AI and Windsurf IDE** to accelerate feature delivery and automated code reviews.`
+  },
+  {
+    keywords: ['bosch', 'intelliswift', 'smart grid', 'smart meter', 'migration', 'mysql', 'postgres', 'postgresql', 'cron'],
+    response: `⚡ **Intelliswift Software / Bosch (Sep 2024 – Feb 2025 • 6 Months):**
+Siddesh was deployed on the Smart Meter IoT platform:
+• Built RESTful APIs for smart energy meter cloud interaction.
+• Created automated **cron job schedulers** for periodic batch rollups.
+• Executed a zero-downtime database migration from **MySQL to PostgreSQL**.
+• Configured cloud endpoints on **AWS API Gateway**.`
+  },
+  {
+    keywords: ['skills', 'tech', 'stack', 'technologies', 'languages', 'tools', 'frameworks', 'kafka', 'redis', 'java', 'spring'],
+    response: `🛠️ **Siddesh's Core Technical Matrix:**
+• **Languages:** Java (Core & Advanced), SQL
+• **Frameworks:** Spring Boot 3.x, Spring Framework, RESTful Microservices
+• **Messaging & Caching:** Apache Kafka, MQTT Protocol, Redis L2 Distributed Cache (< 1ms)
+• **Databases:** PostgreSQL, MySQL, MongoDB, Apache Cassandra
+• **Cloud & DevOps:** AWS API Gateway, AWS Fundamentals, Linux OS, Git, Maven
+• **AI Tools:** Devin AI, Windsurf IDE`
+  },
+  {
+    keywords: ['contact', 'email', 'phone', 'hire', 'reach', 'linkedin', 'github', 'interview', 'call', 'location'],
+    response: `📬 **Get in Touch with Siddesh:**
+• **Email:** [siddesh3664@gmail.com](mailto:siddesh3664@gmail.com)
+• **Phone:** [+91-8660541832](tel:+918660541832)
+• **LinkedIn:** [linkedin.com/in/siddesh-vc](https://www.linkedin.com/in/siddesh-vc-0065a8189/)
+• **GitHub:** [github.com/Siddesh-3664](https://github.com/Siddesh-3664)
+• **Location:** Bengaluru, Karnataka, India (IST)`
+  },
+  {
+    keywords: ['education', 'degree', 'college', 'school', 'university', 'b.e', 'engineering', 'cgpa', 'vtu'],
+    response: `🎓 **Academic Credentials:**
+• **Bachelor of Engineering (B.E.):** Don Bosco Institute of Technology | VTU, Belagavi (2020) — **CGPA: 6.71**
+• **Pre-University (Class XII):** Bipin Chikkati PU College | PUE Board (2016) — **76%**
+• **Secondary School (Class X):** Loyola High School | KSEEB (2014) — **83%**`
+  },
+  {
+    keywords: ['experience', 'years', 'total', 'duration', 'tenure'],
+    response: `⏱️ **Experience Breakdown:**
+• **Total Career Experience:** **${getTotalCareerExperience().totalYearsFormatted}** (${getTotalCareerExperience().liveDurationString})
+• **Tata Elxsi:** 3.2 Years (Automotive IoT & FOTA)
+• **Intelliswift / Bosch:** 6 Months (Smart Grid IoT & DB Migration)
+• **6D Technologies:** Mar 2025 – Present (Telecom SOM Core)`
+  },
+  {
+    keywords: ['hi', 'hello', 'hey', 'greetings', 'namaste'],
+    response: `Hello! 👋 I am **Siddesh's AI Assistant**. 
+
+I can answer any questions about his:
+1. **${getTotalCareerExperience().totalYearsFormatted} career as a Software Specialist**
+2. Work at **Tata Elxsi (Automotive IoT)**, **6D Tech (Telecom SOM)**, and **Bosch (Smart Grid)**
+3. Technical skills (**Java, Spring Boot, Kafka, MQTT, Redis, PostgreSQL**)
+4. Contact info and resume details.
+
+What would you like to know?`
+  },
+];
+
+export default function Chatbot() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState([
+    {
+      id: 1,
+      sender: 'bot',
+      text: `Hello! 👋 I'm **Siddesh's AI Assistant**. Ask me anything about his **${getTotalCareerExperience().totalYearsFormatted} experience**, projects at **Tata Elxsi / 6D Tech / Bosch**, or tech stack!`,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    },
+  ]);
+  const [inputVal, setInputVal] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const chatBottomRef = useRef(null);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => inputRef.current?.focus(), 150);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (chatBottomRef.current) {
+      chatBottomRef.current.scrollTop = chatBottomRef.current.scrollHeight;
+    }
+  }, [messages, isTyping]);
+
+  const handleSend = (textToSend) => {
+    const query = (textToSend || inputVal).trim();
+    if (!query) return;
+
+    playClickSound();
+
+    const userMsg = {
+      id: Date.now(),
+      sender: 'user',
+      text: query,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setMessages((prev) => [...prev, userMsg]);
+    setInputVal('');
+    setIsTyping(true);
+
+    setTimeout(() => {
+      const lowerQuery = query.toLowerCase();
+      let matchedResponse = null;
+
+      for (const item of KNOWLEDGE_BASE) {
+        if (item.keywords.some((kw) => lowerQuery.includes(kw))) {
+          matchedResponse = item.response;
+          break;
+        }
+      }
+
+      if (!matchedResponse) {
+        matchedResponse = `I'm not completely sure about that specific detail, but **Siddesh Veerappa Chavadi** is a **Software Specialist with ${getTotalCareerExperience().totalYearsFormatted} of experience** in Java, Spring Boot, Apache Kafka, Connected Vehicles IoT, Telecom SOM, and Smart Grid cloud platforms.
+
+Feel free to ask about his **work history**, **skills**, **projects**, or [email him directly](mailto:siddesh3664@gmail.com)!`;
+      }
+
+      const botMsg = {
+        id: Date.now() + 1,
+        sender: 'bot',
+        text: matchedResponse,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      };
+
+      setMessages((prev) => [...prev, botMsg]);
+      setIsTyping(false);
+      playSuccessSound();
+    }, 400);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleSend();
+    }
+  };
+
+  const clearChat = () => {
+    playClickSound();
+    setMessages([
+      {
+        id: Date.now(),
+        sender: 'bot',
+        text: `Chat buffer cleared! How can I assist you regarding Siddesh's engineering background?`,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      },
+    ]);
+  };
+
+  return (
+    <>
+      {/* Floating Trigger Button */}
+      <div className="chatbot-trigger-container">
+        <button
+          onClick={() => {
+            playClickSound();
+            setIsOpen(!isOpen);
+          }}
+          aria-label="Open Siddesh AI Assistant"
+          className="chatbot-trigger-btn"
+        >
+          <i className={`fa-solid ${isOpen ? 'fa-xmark' : 'fa-robot'}`} />
+          {!isOpen && (
+            <span className="chatbot-online-dot animate-pulse-dot" />
+          )}
+        </button>
+      </div>
+
+      {/* Expandable Glassmorphic Chat Window */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 25, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 15, scale: 0.95 }}
+            transition={{ duration: 0.22 }}
+            className="chatbot-window"
+          >
+            {/* Chat Header */}
+            <div
+              style={{
+                padding: '10px 14px',
+                background: 'var(--surface-dark)',
+                borderBottom: '1px solid var(--border-dim)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div
+                  style={{
+                    width: '30px',
+                    height: '30px',
+                    borderRadius: '50%',
+                    background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#03201a',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                  }}
+                >
+                  <i className="fa-solid fa-sparkles" />
+                </div>
+                <div>
+                  <div style={{ color: '#fff', fontSize: '0.8rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    Siddesh AI
+                    <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#10b981' }} />
+                  </div>
+                  <div style={{ fontSize: '0.6rem', color: 'var(--accent-emerald)', fontFamily: 'var(--font-mono)' }}>
+                    Software Specialist Assistant
+                  </div>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <button
+                  onClick={clearChat}
+                  title="Clear Chat History"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: 'var(--text-muted)',
+                    cursor: 'pointer',
+                    padding: '4px',
+                    fontSize: '0.75rem',
+                  }}
+                >
+                  <i className="fa-solid fa-rotate-left" />
+                </button>
+                <button
+                  onClick={() => {
+                    playClickSound();
+                    setIsOpen(false);
+                  }}
+                  title="Close Assistant"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: 'var(--text-muted)',
+                    cursor: 'pointer',
+                    padding: '4px',
+                    fontSize: '0.85rem',
+                  }}
+                >
+                  <i className="fa-solid fa-xmark" />
+                </button>
+              </div>
+            </div>
+
+            {/* Messages Body */}
+            <div
+              ref={chatBottomRef}
+              style={{
+                flex: 1,
+                overflowY: 'auto',
+                padding: '10px 12px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px',
+                fontSize: '0.76rem',
+              }}
+            >
+              {messages.map((m) => (
+                <div
+                  key={m.id}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: m.sender === 'user' ? 'flex-end' : 'flex-start',
+                    maxWidth: '92%',
+                    alignSelf: m.sender === 'user' ? 'flex-end' : 'flex-start',
+                  }}
+                >
+                  <div
+                    style={{
+                      padding: '7px 11px',
+                      borderRadius: m.sender === 'user' ? '12px 12px 2px 12px' : '12px 12px 12px 2px',
+                      background: m.sender === 'user' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'var(--surface-card)',
+                      color: m.sender === 'user' ? '#03201a' : 'var(--text-primary)',
+                      border: m.sender === 'user' ? '1px solid #34d399' : '1px solid var(--border-dim)',
+                      fontWeight: m.sender === 'user' ? 600 : 400,
+                      lineHeight: 1.5,
+                      whiteSpace: 'pre-wrap',
+                      wordBreak: 'break-word',
+                    }}
+                  >
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html: m.text
+                          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                          .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:underline;">$1</a>')
+                          .replace(/\n/g, '<br/>'),
+                      }}
+                    />
+                  </div>
+                  <span style={{ fontSize: '0.55rem', color: 'var(--text-dim)', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
+                    {m.time}
+                  </span>
+                </div>
+              ))}
+
+              {isTyping && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '5px 10px', background: 'var(--surface-card)', borderRadius: '10px', width: 'fit-content' }}>
+                  <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'var(--accent-emerald)' }} className="animate-pulse-dot" />
+                  <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'var(--accent-cyan)' }} className="animate-pulse-dot" />
+                  <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'var(--accent-amber)' }} className="animate-pulse-dot" />
+                  <span style={{ fontSize: '0.6rem', color: 'var(--text-muted)', marginLeft: '4px', fontFamily: 'var(--font-mono)' }}>Thinking...</span>
+                </div>
+              )}
+            </div>
+
+            {/* Quick Suggestion Chips */}
+            <div
+              style={{
+                padding: '5px 10px',
+                background: 'rgba(5, 7, 13, 0.9)',
+                borderTop: '1px solid var(--border-subtle)',
+                overflowX: 'auto',
+                display: 'flex',
+                gap: '5px',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              {QUICK_PROMPTS.map((prompt) => (
+                <button
+                  key={prompt}
+                  onClick={() => handleSend(prompt)}
+                  style={{
+                    padding: '3px 8px',
+                    borderRadius: '9999px',
+                    background: 'var(--surface-card)',
+                    border: '1px solid var(--border-dim)',
+                    color: 'var(--accent-cyan)',
+                    fontSize: '0.62rem',
+                    fontFamily: 'var(--font-mono)',
+                    cursor: 'pointer',
+                    flexShrink: 0,
+                    transition: 'all 0.2s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--accent-emerald)';
+                    e.currentTarget.style.color = '#fff';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--border-dim)';
+                    e.currentTarget.style.color = 'var(--accent-cyan)';
+                  }}
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+
+            {/* Input Bar */}
+            <div
+              style={{
+                padding: '8px 10px',
+                background: 'var(--surface-dark)',
+                borderTop: '1px solid var(--border-dim)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+              }}
+            >
+              <input
+                ref={inputRef}
+                type="text"
+                value={inputVal}
+                onChange={(e) => setInputVal(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder="Ask about Siddesh's IoT, SOM, Kafka..."
+                style={{
+                  flex: 1,
+                  background: 'var(--surface-card)',
+                  border: '1px solid var(--border-dim)',
+                  borderRadius: '8px',
+                  padding: '7px 10px',
+                  color: '#fff',
+                  fontSize: '0.75rem',
+                  outline: 'none',
+                  fontFamily: 'var(--font-body)',
+                }}
+              />
+              <button
+                onClick={() => handleSend()}
+                disabled={!inputVal.trim()}
+                style={{
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '8px',
+                  background: inputVal.trim() ? 'var(--accent-emerald)' : 'var(--surface-card)',
+                  border: '1px solid var(--border-dim)',
+                  color: inputVal.trim() ? '#03201a' : 'var(--text-dim)',
+                  cursor: inputVal.trim() ? 'pointer' : 'not-allowed',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '0.8rem',
+                  transition: 'all 0.2s ease',
+                  flexShrink: 0,
+                }}
+              >
+                <i className="fa-solid fa-paper-plane" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <style>{`
+        .chatbot-trigger-container {
+          position: fixed;
+          bottom: 1.25rem;
+          right: 1.25rem;
+          z-index: 55;
+        }
+        .chatbot-trigger-btn {
+          width: 48px;
+          height: 48px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+          border: 2px solid rgba(255, 255, 255, 0.25);
+          box-shadow: 0 6px 22px rgba(16, 185, 129, 0.4);
+          color: #03201a;
+          font-size: 1.15rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+          position: relative;
+        }
+        .chatbot-online-dot {
+          position: absolute;
+          top: -2px;
+          right: -2px;
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: #10b981;
+          border: 2px solid var(--bg-carbon);
+        }
+        .chatbot-window {
+          position: fixed;
+          bottom: 4.75rem;
+          right: 1rem;
+          width: calc(100vw - 2rem);
+          max-width: 380px;
+          height: 490px;
+          max-height: calc(100vh - 6rem);
+          background: rgba(12, 16, 26, 0.96);
+          backdrop-filter: blur(24px);
+          -webkit-backdrop-filter: blur(24px);
+          border: 1px solid rgba(16, 185, 129, 0.35);
+          border-radius: 18px;
+          box-shadow: 0 16px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(16, 185, 129, 0.12);
+          z-index: 55;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+          .chatbot-trigger-container {
+            bottom: 1.5rem;
+            right: 1.5rem;
+          }
+          .chatbot-trigger-btn {
+            width: 52px;
+            height: 52px;
+            font-size: 1.25rem;
+          }
+          .chatbot-window {
+            bottom: 5.25rem;
+            right: 1.5rem;
+            width: 380px;
+            height: 510px;
+          }
+        }
+      `}</style>
+    </>
+  );
+}
