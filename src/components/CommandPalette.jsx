@@ -21,6 +21,7 @@ export default function CommandPalette({ isOpen, onClose }) {
     { href: '#systems', label: 'Enterprise Systems Architecture & Pipelines', tag: 'SYSTEMS', icon: 'fa-solid fa-network-wired', color: 'var(--accent-cyan)' },
     { href: '#skills', label: 'Technical Skills Matrix & Stack', tag: 'SKILLS', icon: 'fa-solid fa-code', color: 'var(--accent-emerald)' },
     { href: '#terminal', label: 'Interactive Multi-Domain CLI Shell', tag: 'CLI SHELL', icon: 'fa-solid fa-terminal', color: 'var(--accent-rose)' },
+    { href: '#ai-lab', label: 'AI Engineering Lab — Tokenizer, RAG, Tool Calling', tag: 'AI LAB', icon: 'fa-solid fa-brain', color: 'var(--accent-purple)' },
     { href: '#education', label: 'Academic Credentials (B.E., Class XII, Class X)', tag: 'EDUCATION', icon: 'fa-solid fa-graduation-cap', color: 'var(--accent-purple)' },
     { href: '#contact', label: 'Get in Touch (Email, Phone, LinkedIn, GitHub)', tag: 'CONTACT', icon: 'fa-solid fa-envelope', color: 'var(--accent-emerald)' },
   ];

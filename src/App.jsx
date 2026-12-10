@@ -12,6 +12,7 @@ import ArchitectureGraph from './components/ArchitectureGraph';
 import Systems from './components/Systems';
 import Skills from './components/Skills';
 import Terminal from './components/Terminal';
+import AILab from './components/AILab';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -31,6 +32,7 @@ const SECTION_IDS = [
   'systems',
   'skills',
   'terminal',
+  'ai-lab',
   'education',
   'contact',
 ];
@@ -118,6 +120,7 @@ export default function App() {
         <Systems />
         <Skills />
         <Terminal />
+        <AILab />
         <Education />
         <Contact onShowToast={showToast} />
       </main>

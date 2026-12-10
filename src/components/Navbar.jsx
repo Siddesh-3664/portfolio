@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: '#architecture-hub', label: 'Architecture' },
   { href: '#skills', label: 'Skills' },
   { href: '#terminal', label: 'Terminal' },
+  { href: '#ai-lab', label: 'AI Lab' },
   { href: '#contact', label: 'Contact' },
 ];
 
