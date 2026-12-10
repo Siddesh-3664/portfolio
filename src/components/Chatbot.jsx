@@ -164,6 +164,10 @@ export default function Chatbot() {
   const [inputVal, setInputVal] = useState('');
   const [isTyping, setIsTyping] = useState(false);
   const [isWaving, setIsWaving] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+  const recognitionRef = useRef(null);
+  const speechSupported = typeof window !== 'undefined' &&
+    (window.SpeechRecognition || window.webkitSpeechRecognition);
   const chatBottomRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -274,6 +278,32 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
         playSuccessSound();
       }, remaining);
     });
+  };
+
+  const toggleVoice = () => {
+    if (!speechSupported) return;
+    if (isListening) {
+      recognitionRef.current?.stop();
+      return;
+    }
+    const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const rec = new Ctor();
+    rec.lang = 'en-IN';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = (event) => {
+      const transcript = event.results?.[0]?.[0]?.transcript;
+      if (transcript) {
+        setInputVal(transcript);
+        handleSend(transcript);
+      }
+    };
+    rec.onend = () => setIsListening(false);
+    rec.onerror = () => setIsListening(false);
+    recognitionRef.current = rec;
+    setIsListening(true);
+    playClickSound();
+    rec.start();
   };
 
   const handleKeyDown = (e) => {
@@ -531,6 +561,24 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
                   fontFamily: 'var(--font-body)',
                 }}
               />
+              <button
+                onClick={toggleVoice}
+                disabled={!speechSupported}
+                aria-label={isListening ? 'Stop voice input' : 'Ask by voice'}
+                title={speechSupported ? (isListening ? 'Listening… tap to stop' : 'Ask by voice') : 'Voice not supported in this browser'}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: isListening ? 'var(--accent-amber)' : 'var(--accent-emerald)',
+                  cursor: speechSupported ? 'pointer' : 'not-allowed',
+                  padding: '4px 6px',
+                  fontSize: '0.85rem',
+                  opacity: speechSupported ? 1 : 0.4,
+                  animation: isListening ? 'antennaPulse 1s ease-in-out infinite' : 'none',
+                }}
+              >
+                <i className={`fa-solid ${isListening ? 'fa-stop' : 'fa-microphone'}`} />
+              </button>
               <button
                 aria-label="Send message"
                 onClick={() => handleSend()}
