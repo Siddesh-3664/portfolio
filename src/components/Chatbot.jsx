@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import PropTypes from 'prop-types';
 import { playClickSound, playSuccessSound } from '../utils/soundFx';
 import { getTotalCareerExperience, getRoleDurations } from '../utils/experienceCalculator';
 import SafeMarkdown from './SafeMarkdown';
@@ -100,20 +101,57 @@ What would you like to know?`
   },
 ];
 
+function RobotAvatar({ thinking = false, waving = false, mini = false }) {
+  const cls = [
+    'robot-avatar',
+    thinking ? 'robot-thinking' : 'robot-dancing',
+    waving ? 'robot-waving' : '',
+    mini ? 'robot-mini' : '',
+  ].filter(Boolean).join(' ');
+  return (
+    <div className={cls} aria-hidden="true">
+      <div className="robot-antenna" />
+      <div className="robot-head">
+        <div className="robot-eye" />
+        <div className="robot-eye" />
+        <div className="robot-mouth" />
+        <div className="robot-arm" />
+      </div>
+    </div>
+  );
+}
+
+RobotAvatar.propTypes = {
+  thinking: PropTypes.bool,
+  waving: PropTypes.bool,
+  mini: PropTypes.bool,
+};
+
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     {
       id: 1,
       sender: 'bot',
-      text: `Hello! 👋 I'm **Siddesh's Portfolio FAQ Assistant**. Ask me anything about his **${getTotalCareerExperience().totalYearsFormatted} experience**, projects at **Tata Elxsi / 6D Tech / Bosch**, or tech stack!`,
+      text: `👋 **Beep boop — hello!** I'm Siddesh's robot assistant, powered by AI. Ask me *anything* about his **${getTotalCareerExperience().totalYearsFormatted} experience**, projects at **Tata Elxsi / 6D Tech / Bosch**, his tech stack — or even concepts like **Kafka, MQTT, or telecom SOM**!`,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
   const [inputVal, setInputVal] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const [isWaving, setIsWaving] = useState(false);
   const chatBottomRef = useRef(null);
   const inputRef = useRef(null);
+
+  // Auto-open once on startup and wave hello. No sound: browsers block autoplay audio.
+  useEffect(() => {
+    const openTimer = window.setTimeout(() => {
+      setIsOpen(true);
+      setIsWaving(true);
+      window.setTimeout(() => setIsWaving(false), 3000);
+    }, 1800);
+    return () => window.clearTimeout(openTimer);
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -243,7 +281,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
           aria-label="Open Portfolio FAQ Assistant"
           className="chatbot-trigger-btn"
         >
-          <i className={`fa-solid ${isOpen ? 'fa-xmark' : 'fa-robot'}`} />
+          <RobotAvatar thinking={isTyping} waving={isWaving} />
           {!isOpen && (
             <span className="chatbot-online-dot animate-pulse-dot" />
           )}
@@ -279,16 +317,15 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
                     width: '30px',
                     height: '30px',
                     borderRadius: '50%',
-                    background: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)',
+                    background: 'linear-gradient(135deg, rgba(16,185,129,0.15) 0%, rgba(6,182,212,0.15) 100%)',
+                    border: '1px solid var(--border-dim)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: '#03201a',
-                    fontSize: '0.8rem',
-                    fontWeight: 700,
+                    overflow: 'hidden',
                   }}
                 >
-                  <i className="fa-solid fa-sparkles" />
+                  <RobotAvatar thinking={isTyping} mini />
                 </div>
                 <div>
                   <div style={{ color: '#fff', fontSize: '0.8rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -385,7 +422,8 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
               ))}
 
               {isTyping && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', padding: '5px 10px', background: 'var(--surface-card)', borderRadius: '10px', width: 'fit-content' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '5px 10px', background: 'var(--surface-card)', borderRadius: '10px', width: 'fit-content' }}>
+                  <RobotAvatar thinking mini />
                   <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'var(--accent-emerald)' }} className="animate-pulse-dot" />
                   <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'var(--accent-cyan)' }} className="animate-pulse-dot" />
                   <span style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'var(--accent-amber)' }} className="animate-pulse-dot" />
