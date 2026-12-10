@@ -85,7 +85,7 @@ The function enforces a 500-character input limit, a soft per-IP rate limit (10 
 1. Create a free API key at [Google AI Studio](https://aistudio.google.com/apikey).
 2. In the Vercel project dashboard, add an environment variable named `GEMINI_API_KEY` with that key.
 3. Redeploy. The `api/chat.js` function deploys automatically with the site.
-4. Optionally override the model with a `GEMINI_MODEL` variable (default `gemini-2.0-flash`).
+4. The function automatically tries current free-tier models in order (`gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-2.5-flash-lite`) so a retired model name does not break the assistant; optionally pin a model with a `GEMINI_MODEL` variable.
 
 Never commit the API key to the repository. The free tier is sufficient for portfolio traffic; if the quota is exhausted, visitors still receive keyword-based answers.
 

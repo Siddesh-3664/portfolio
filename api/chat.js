@@ -69,39 +69,55 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Message must be a non-empty string of at most 500 characters' });
   }
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+  // Ordered fallback chain so a retired model name does not break the assistant.
+  // GEMINI_MODEL, when set, is tried first.
+  const models = [
+    process.env.GEMINI_MODEL,
+    'gemini-3.8-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-2.5-flash-lite',
+  ].filter((m, i, arr) => m && arr.indexOf(m) === i);
 
   try {
-    const geminiRes = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-        contents: [{ role: 'user', parts: [{ text: message.trim() }] }],
-        generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: 300,
-          topP: 0.9,
-        },
-      }),
-    });
+    let lastStatus = 0;
 
-    if (!geminiRes.ok) {
-      return res.status(502).json({ error: 'Upstream AI service error' });
+    for (const model of models) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+      const geminiRes = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+          contents: [{ role: 'user', parts: [{ text: message.trim() }] }],
+          generationConfig: {
+            temperature: 0.4,
+            maxOutputTokens: 300,
+            topP: 0.9,
+          },
+        }),
+      });
+
+      if (!geminiRes.ok) {
+        lastStatus = geminiRes.status;
+        // Invalid key or quota errors will fail for every model; stop early.
+        if (geminiRes.status === 401 || geminiRes.status === 403 || geminiRes.status === 429) break;
+        continue;
+      }
+
+      const data = await geminiRes.json();
+      const reply = data?.candidates?.[0]?.content?.parts
+        ?.map((part) => part.text || '')
+        .join('')
+        .trim();
+
+      if (!reply) {
+        return res.status(502).json({ error: 'Empty response from AI service' });
+      }
+
+      return res.status(200).json({ reply });
     }
 
-    const data = await geminiRes.json();
-    const reply = data?.candidates?.[0]?.content?.parts
-      ?.map((part) => part.text || '')
-      .join('')
-      .trim();
-
-    if (!reply) {
-      return res.status(502).json({ error: 'Empty response from AI service' });
-    }
-
-    return res.status(200).json({ reply });
+    return res.status(502).json({ error: `Upstream AI service error${lastStatus ? ` (${lastStatus})` : ''}` });
   } catch {
     return res.status(502).json({ error: 'Failed to reach AI service' });
   }
