@@ -170,6 +170,8 @@ export default function Chatbot() {
   // Auto-open once on startup and wave hello. No sound: browsers block autoplay audio.
   useEffect(() => {
     const openTimer = window.setTimeout(() => {
+      if (window.sessionStorage.getItem('side-greeted')) return;
+      window.sessionStorage.setItem('side-greeted', '1');
       setIsOpen(true);
       setIsWaving(true);
       window.setTimeout(() => setIsWaving(false), 3000);

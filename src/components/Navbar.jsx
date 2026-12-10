@@ -3,7 +3,6 @@ import PropTypes from 'prop-types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getTotalCareerExperience } from '../utils/experienceCalculator';
 import { playClickSound, toggleSound, isSoundEnabled } from '../utils/soundFx';
-import ThemeSwitcher from './ThemeSwitcher';
 
 const NAV_ITEMS = [
   { href: '#about', label: 'About' },
@@ -154,7 +153,7 @@ export default function Navbar({ activeSection, onOpenPalette, onOpenRecruiterMo
 
             {/* Cyber Theme Switcher */}
             <div className="theme-switcher-wrapper">
-              <ThemeSwitcher />
+              
             </div>
 
             {/* SFX Audio Toggle Button */}
