@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import useInView from '../hooks/useInView';
 import { playClickSound } from '../utils/soundFx';
+import { TATA_ELXSI_YEARS_LABEL } from '../utils/experienceCalculator';
 
 const SKILL_CATEGORIES = [
   {
@@ -11,7 +12,7 @@ const SKILL_CATEGORIES = [
     color: 'var(--accent-emerald)',
     title: 'Languages & Core Frameworks',
     chips: [
-      { label: 'Java (Core & Advanced)', highlight: 'emerald', bold: true, level: '5.1+ Yrs Expert' },
+      { label: 'Java (Core & Advanced)', highlight: 'emerald', bold: true, level: 'Primary Language' },
       { label: 'Spring Boot 3.x', highlight: 'emerald', bold: true, level: 'Microservices Core' },
       { label: 'SQL (Query Optimization)', highlight: 'emerald', level: 'Advanced' },
       { label: 'Spring Framework Core', highlight: 'emerald', level: 'Advanced' },
@@ -28,10 +29,10 @@ const SKILL_CATEGORIES = [
     chips: [
       { label: 'Apache Kafka', highlight: 'cyan', bold: true, level: 'Partitioned Queues' },
       { label: 'MQTT Protocol', highlight: 'cyan', bold: true, level: 'Vehicle Telemetry' },
-      { label: 'Redis L2 Distributed Cache', highlight: 'cyan', bold: true, level: '< 1ms Sub-ms' },
+      { label: 'Redis L2 Distributed Cache', highlight: 'cyan', bold: true, level: 'Distributed Caching' },
       { label: 'Event-Driven Architecture', highlight: 'cyan', level: 'Advanced' },
       { label: 'Automated Cron Schedulers', highlight: 'cyan', level: 'Advanced' },
-      { label: 'Zero-Loss Pub/Sub Streams', highlight: 'cyan', level: 'Advanced' },
+      { label: 'Durable Pub/Sub Streams', highlight: 'cyan', level: 'Advanced' },
     ],
   },
   {
@@ -45,7 +46,7 @@ const SKILL_CATEGORIES = [
       { label: 'MySQL', highlight: 'amber', level: 'Advanced' },
       { label: 'MongoDB', highlight: 'amber', level: 'Document Store' },
       { label: 'Apache Cassandra', highlight: 'amber', bold: true, level: 'Audit & Time-Series' },
-      { label: 'Zero-Downtime DB Migration', highlight: 'amber', bold: true, level: 'MySQL ➔ Postgres' },
+      { label: 'Database Migration', highlight: 'amber', bold: true, level: 'MySQL ➔ Postgres' },
       { label: 'Schema Indexing & Partitioning', highlight: 'amber', level: 'Advanced' },
     ],
   },
@@ -56,7 +57,7 @@ const SKILL_CATEGORIES = [
     color: 'var(--accent-cyan)',
     title: 'Automotive Connected Vehicles IoT',
     chips: [
-      { label: 'Connected Vehicles Platform', highlight: 'cyan', bold: true, level: 'Tata Elxsi (3.2Y)' },
+      { label: 'Connected Vehicles Platform', highlight: 'cyan', bold: true, level: `Tata Elxsi (${TATA_ELXSI_YEARS_LABEL})` },
       { label: 'FOTA Trigger APIs', highlight: 'cyan', bold: true, level: 'Firmware Updates' },
       { label: 'Vehicle ECU Telemetry Ingest', highlight: 'cyan', level: 'Real-Time Telematics' },
       { label: 'Northbound / Southbound Code', highlight: 'cyan', level: 'Cloud Bridge' },
@@ -95,7 +96,7 @@ const SKILL_CATEGORIES = [
 ];
 
 export default function Skills() {
-  const [ref, inView] = useInView({ threshold: 0.08 });
+  const [ref] = useInView({ threshold: 0.08 });
   const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -145,6 +146,7 @@ export default function Skills() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search skill (e.g. Kafka, Redis)..."
+              aria-label="Search technical skills"
               style={{
                 background: 'transparent', border: 'none', outline: 'none',
                 color: '#fff', fontSize: '0.75rem', fontFamily: 'var(--font-mono)', width: '100%',
@@ -163,12 +165,12 @@ export default function Skills() {
 
         {/* Filter Pills */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '1.5rem' }}>
-          <button onClick={() => handleFilterClick('all')} className={`domain-tab ${activeFilter === 'all' ? 'active' : ''}`}>All Skills</button>
-          <button onClick={() => handleFilterClick('backend')} className={`domain-tab ${activeFilter === 'backend' ? 'active' : ''}`}>Java & Spring Boot</button>
-          <button onClick={() => handleFilterClick('streaming')} className={`domain-tab ${activeFilter === 'streaming' ? 'active' : ''}`}>Kafka / MQTT / Redis</button>
-          <button onClick={() => handleFilterClick('databases')} className={`domain-tab ${activeFilter === 'databases' ? 'active' : ''}`}>Databases</button>
-          <button onClick={() => handleFilterClick('domains')} className={`domain-tab ${activeFilter === 'domains' ? 'active' : ''}`}>IoT & Telco Domains</button>
-          <button onClick={() => handleFilterClick('ai_cloud')} className={`domain-tab ${activeFilter === 'ai_cloud' ? 'active' : ''}`}>AI & Cloud</button>
+          <button onClick={() => handleFilterClick('all')} className={`domain-tab ${activeFilter === 'all' ? 'active' : ''}`} aria-pressed={activeFilter === 'all'}>All Skills</button>
+          <button onClick={() => handleFilterClick('backend')} className={`domain-tab ${activeFilter === 'backend' ? 'active' : ''}`} aria-pressed={activeFilter === 'backend'}>Java & Spring Boot</button>
+          <button onClick={() => handleFilterClick('streaming')} className={`domain-tab ${activeFilter === 'streaming' ? 'active' : ''}`} aria-pressed={activeFilter === 'streaming'}>Kafka / MQTT / Redis</button>
+          <button onClick={() => handleFilterClick('databases')} className={`domain-tab ${activeFilter === 'databases' ? 'active' : ''}`} aria-pressed={activeFilter === 'databases'}>Databases</button>
+          <button onClick={() => handleFilterClick('domains')} className={`domain-tab ${activeFilter === 'domains' ? 'active' : ''}`} aria-pressed={activeFilter === 'domains'}>IoT & Telco Domains</button>
+          <button onClick={() => handleFilterClick('ai_cloud')} className={`domain-tab ${activeFilter === 'ai_cloud' ? 'active' : ''}`} aria-pressed={activeFilter === 'ai_cloud'}>AI & Cloud</button>
         </div>
 
         {/* Skills Grid */}

@@ -11,9 +11,9 @@ const DOMAIN_CARDS = [
     color: 'var(--accent-cyan)',
     bg: 'rgba(6, 182, 212, 0.1)',
     domain: 'Automotive IoT & Cloud',
-    company: 'Tata Elxsi (3.2 Years)',
+    company: 'Tata Elxsi',
     title: 'Connected Vehicle Platform & FOTA',
-    desc: 'Engineered Firmware Over-The-Air (FOTA) trigger APIs and Northbound/Southbound cloud microservices. Integrated MQTT for real-time bidirectional vehicle telemetry and designed sub-millisecond Redis L2 caching layers for vehicle state tracking.',
+    desc: 'Engineered Firmware Over-The-Air (FOTA) trigger APIs and Northbound/Southbound cloud microservices. Integrated MQTT for real-time bidirectional vehicle telemetry and designed low-latency Redis L2 caching layers for vehicle state tracking.',
     badges: ['FOTA Trigger APIs', 'MQTT Protocol', 'Redis Caching', 'Kafka Streaming', 'Connected Vehicles'],
   },
   {
@@ -24,7 +24,7 @@ const DOMAIN_CARDS = [
     domain: 'Telecom OSS/BSS Core',
     company: '6D Technologies',
     title: 'Service Order Management (SOM)',
-    desc: 'Architected high-throughput Telecom SOM order orchestration platforms. Implemented Kafka-based partitioned event streams for inter-service communication, RESTful APIs for order processing, and accelerated feature delivery using Devin & Windsurf AI IDEs.',
+    desc: 'Architected Telecom SOM order orchestration platforms. Implemented Kafka-based partitioned event streams for inter-service communication, RESTful APIs for order processing, and accelerated feature delivery using Devin & Windsurf AI IDEs.',
     badges: ['Telecom SOM', 'Spring Boot 3.x', 'Apache Kafka', 'REST APIs', 'Devin / Windsurf AI'],
   },
   {
@@ -35,7 +35,7 @@ const DOMAIN_CARDS = [
     domain: 'Smart Grid & Cloud Utilities',
     company: 'Intelliswift / Bosch',
     title: 'Smart Meter IoT & Database Migration',
-    desc: 'Developed RESTful interaction APIs for smart energy meter IoT infrastructure. Built automated cron job schedulers for batch processing, executed zero-downtime database migration from MySQL to PostgreSQL, and leveraged AWS API Gateway services.',
+    desc: 'Developed RESTful interaction APIs for smart energy meter IoT infrastructure. Built automated cron job schedulers for batch processing, executed database migration from MySQL to PostgreSQL with controlled rollout, and leveraged AWS API Gateway services.',
     badges: ['MySQL ➔ PostgreSQL', 'Cron Schedulers', 'AWS API Gateway', 'Batch Aggregation', 'IoT Smart Grid'],
   },
 ];
@@ -76,15 +76,15 @@ export default function About() {
             className="about-content"
           >
             <h2 style={{ fontSize: '1.85rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.2, marginBottom: '1rem' }}>
-              Architecting High-Throughput Distributed Microservices, Event Streams & IoT Cloud Bridges.
+              Architecting Distributed Microservices, Event Streams & IoT Cloud Bridges.
             </h2>
             
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '0.85rem' }}>
-              With over <strong style={{ color: '#fff' }}>{exp.totalYearsFormatted} ({exp.liveDurationString}) of enterprise experience</strong> as a Software Specialist, my career spans three foundational pillars of modern distributed systems: <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>Automotive Connected Vehicles IoT</span> (Tata Elxsi for 3.2 Years), <span style={{ color: 'var(--accent-emerald)', fontWeight: 600 }}>Telecom Service Order Management (SOM)</span> (6D Technologies), and <span style={{ color: 'var(--accent-amber)', fontWeight: 600 }}>Smart Grid IoT Cloud & Database Migration</span> (Intelliswift/Bosch).
+              With over <strong style={{ color: '#fff' }}>{exp.totalYearsFormatted} ({exp.liveDurationString}) of enterprise experience</strong> as a Software Specialist, my career spans three foundational pillars of modern distributed systems: <span style={{ color: 'var(--accent-cyan)', fontWeight: 600 }}>Automotive Connected Vehicles IoT</span> (Tata Elxsi), <span style={{ color: 'var(--accent-emerald)', fontWeight: 600 }}>Telecom Service Order Management (SOM)</span> (6D Technologies), and <span style={{ color: 'var(--accent-amber)', fontWeight: 600 }}>Smart Grid IoT Cloud & Database Migration</span> (Intelliswift/Bosch).
             </p>
 
             <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.7 }}>
-              Whether synchronizing vehicle telematics over <strong style={{ color: '#fff' }}>MQTT with sub-millisecond Redis caches</strong>, orchestrating order workflows across <strong style={{ color: '#fff' }}>Kafka event-driven microservices</strong>, or executing zero-downtime database migrations from <strong style={{ color: '#fff' }}>MySQL to PostgreSQL</strong>, I specialize in building resilient, fault-tolerant architectures accelerated by cutting-edge AI engineering toolchains (Devin & Windsurf).
+              Whether synchronizing vehicle telematics over <strong style={{ color: '#fff' }}>MQTT with low-latency Redis caches</strong>, orchestrating order workflows across <strong style={{ color: '#fff' }}>Kafka event-driven microservices</strong>, or executing controlled database migrations from <strong style={{ color: '#fff' }}>MySQL to PostgreSQL</strong>, I specialize in building resilient, fault-tolerant architectures accelerated by cutting-edge AI engineering toolchains (Devin & Windsurf).
             </p>
 
             {/* 3 Domain Pillar Cards */}

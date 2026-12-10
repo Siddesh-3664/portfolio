@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getTotalCareerExperience } from '../utils/experienceCalculator';
 import { playClickSound, toggleSound, isSoundEnabled } from '../utils/soundFx';
@@ -7,7 +8,7 @@ import ThemeSwitcher from './ThemeSwitcher';
 const NAV_ITEMS = [
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
-  { href: '#simulators', label: 'Live Lab' },
+  { href: '#simulators', label: 'Simulation Lab' },
   { href: '#architecture-hub', label: 'Architecture' },
   { href: '#skills', label: 'Skills' },
   { href: '#terminal', label: 'Terminal' },
@@ -18,8 +19,9 @@ export default function Navbar({ activeSection, onOpenPalette, onOpenRecruiterMo
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [soundOn, setSoundOn] = useState(isSoundEnabled());
-  const [exp, setExp] = useState(getTotalCareerExperience());
-  const [ping, setPing] = useState(12);
+  const mobileCloseRef = useRef(null);
+  const restoreFocusRef = useRef(null);
+  const exp = getTotalCareerExperience();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -28,20 +30,31 @@ export default function Navbar({ activeSection, onOpenPalette, onOpenRecruiterMo
   }, []);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setExp(getTotalCareerExperience());
-      setPing(Math.floor(Math.random() * 6) + 10);
-    }, 60000);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
     if (mobileOpen) {
+      restoreFocusRef.current = document.activeElement;
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+      const timer = window.setTimeout(() => mobileCloseRef.current?.focus(), 60);
+      return () => {
+        window.clearTimeout(timer);
+        document.body.style.overflow = '';
+      };
+    }
+
+    document.body.style.overflow = '';
+    if (restoreFocusRef.current instanceof HTMLElement) {
+      restoreFocusRef.current.focus();
+      restoreFocusRef.current = null;
     }
     return () => { document.body.style.overflow = ''; };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
   }, [mobileOpen]);
 
   const handleToggleSound = () => {
@@ -113,6 +126,7 @@ export default function Navbar({ activeSection, onOpenPalette, onOpenRecruiterMo
                 href={item.href}
                 onClick={() => playClickSound()}
                 className={`nav-link${activeSection === item.href.slice(1) ? ' active' : ''}`}
+                aria-current={activeSection === item.href.slice(1) ? 'page' : undefined}
                 style={{
                   padding: '5px 11px', fontSize: '0.74rem', fontFamily: 'var(--font-mono)',
                   borderRadius: '9999px', color: 'var(--text-muted)', transition: 'all 0.2s ease',
@@ -127,14 +141,14 @@ export default function Navbar({ activeSection, onOpenPalette, onOpenRecruiterMo
           {/* Right Controls Group */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
             
-            {/* Real-Time Live Ping Latency Indicator */}
+            {/* Portfolio availability indicator */}
             <div className="latency-badge" style={{
               display: 'none', alignItems: 'center', gap: '5px',
               padding: '4px 8px', borderRadius: '6px', background: 'var(--surface-dark)',
               border: '1px solid var(--border-dim)', fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: 'var(--accent-emerald)',
-            }} title="Live Region: ap-south-1 • System Status Nominal">
+            }} title="Open to software engineering opportunities">
               <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--accent-emerald)' }} className="animate-pulse-dot" />
-              <span>{ping}ms</span>
+              <span>OPEN TO WORK</span>
             </div>
 
             {/* Cyber Theme Switcher */}
@@ -147,6 +161,8 @@ export default function Navbar({ activeSection, onOpenPalette, onOpenRecruiterMo
               onClick={handleToggleSound}
               className="sound-btn"
               title={soundOn ? 'Sound Effects Enabled (Click to Mute)' : 'Sound Effects Muted (Click to Enable)'}
+              aria-label={soundOn ? 'Mute sound effects' : 'Enable sound effects'}
+              aria-pressed={soundOn}
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: '4px',
                 padding: '5px 8px', borderRadius: '6px',
@@ -210,7 +226,9 @@ export default function Navbar({ activeSection, onOpenPalette, onOpenRecruiterMo
                 playClickSound();
                 setMobileOpen(!mobileOpen);
               }}
-              aria-label="Toggle navigation"
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
               className="mobile-toggle"
               style={{
                 display: 'flex', padding: '8px 10px', color: 'var(--text-muted)',
@@ -229,13 +247,33 @@ export default function Navbar({ activeSection, onOpenPalette, onOpenRecruiterMo
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-navigation"
             className="mobile-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             style={{ paddingTop: '70px' }}
           >
+            <button
+              ref={mobileCloseRef}
+              type="button"
+              onClick={() => {
+                playClickSound();
+                closeMobile();
+              }}
+              aria-label="Close navigation menu"
+              style={{
+                position: 'absolute', top: '14px', right: '14px', width: '42px', height: '42px',
+                borderRadius: '8px', background: 'var(--surface-card)', border: '1px solid var(--border-dim)',
+                color: 'var(--text-secondary)', cursor: 'pointer', fontSize: '1rem',
+              }}
+            >
+              <i className="fa-solid fa-xmark" />
+            </button>
             <motion.div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', width: '100%', padding: '0 1.5rem' }}>
               {NAV_ITEMS.map((item, i) => (
                 <motion.a
@@ -320,3 +358,8 @@ export default function Navbar({ activeSection, onOpenPalette, onOpenRecruiterMo
     </>
   );
 }
+Navbar.propTypes = {
+  activeSection: PropTypes.string.isRequired,
+  onOpenPalette: PropTypes.func.isRequired,
+  onOpenRecruiterModal: PropTypes.func.isRequired,
+};

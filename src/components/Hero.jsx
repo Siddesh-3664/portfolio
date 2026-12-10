@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { getTotalCareerExperience, calculateExperience, SIXD_TECH_START } from '../utils/experienceCalculator';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { getTotalCareerExperience, calculateExperience, SIXD_TECH_START, TATA_ELXSI_YEARS_LABEL } from '../utils/experienceCalculator';
 import { playClickSound } from '../utils/soundFx';
 
 const ROTATING_TITLES = [
-  { text: 'Automotive Connected Vehicles & FOTA (Tata Elxsi - 3.2Y)', color: 'var(--accent-cyan)' },
+  { text: `Automotive Connected Vehicles & FOTA (Tata Elxsi - ${TATA_ELXSI_YEARS_LABEL})`, color: 'var(--accent-cyan)' },
   { text: 'Telecom OSS/BSS Service Order Management (6D Tech)', color: 'var(--accent-emerald)' },
   { text: 'Smart Grid IoT Cloud & Database Migration (Bosch)', color: 'var(--accent-amber)' },
   { text: 'Java, Spring Boot & Kafka Event-Driven Architecture', color: 'var(--accent-purple)' },
@@ -15,24 +15,26 @@ export default function Hero() {
   const [hudTab, setHudTab] = useState('iot');
   const [exp, setExp] = useState(getTotalCareerExperience());
   const [currentRoleExp, setCurrentRoleExp] = useState(calculateExperience(SIXD_TECH_START));
-  const [liveSeconds, setLiveSeconds] = useState(new Date().getSeconds());
+  const [now, setNow] = useState(new Date());
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (shouldReduceMotion) return undefined;
     const interval = setInterval(() => {
       setTitleIndex((prev) => (prev + 1) % ROTATING_TITLES.length);
     }, 3600);
     return () => clearInterval(interval);
-  }, []);
+  }, [shouldReduceMotion]);
 
   useEffect(() => {
     const clockTimer = setInterval(() => {
-      setLiveSeconds(new Date().getSeconds());
+      setNow(new Date());
     }, 1000);
 
     const expTimer = setInterval(() => {
       setExp(getTotalCareerExperience());
       setCurrentRoleExp(calculateExperience(SIXD_TECH_START));
-    }, 10000);
+    }, 3600000);
 
     return () => {
       clearInterval(clockTimer);
@@ -94,7 +96,7 @@ export default function Hero() {
             </h1>
 
             {/* Dynamic Rotating Specialty */}
-            <div style={{ height: '36px', marginTop: '0.75rem', overflow: 'hidden', display: 'flex', alignItems: 'center' }}>
+            <div className="rotating-title-shell">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={titleIndex}
@@ -122,23 +124,25 @@ export default function Hero() {
             <p className="hero-description" style={{
               color: 'var(--text-secondary)', lineHeight: 1.7, marginTop: '0.85rem', maxWidth: '620px', fontSize: '0.9rem'
             }}>
-              Experienced Software Specialist with <strong style={{ color: '#fff' }}>{exp.liveDurationString}</strong> across <strong style={{ color: 'var(--accent-cyan)' }}>Automotive IoT</strong> (Tata Elxsi - 3.2Y), <strong style={{ color: 'var(--accent-emerald)' }}>Telecom OSS/BSS SOM</strong> (6D Tech), and <strong style={{ color: 'var(--accent-amber)' }}>Smart Grid Cloud</strong> (Bosch). Expert in building high-throughput microservices using <span style={{ color: '#fff' }}>Java, Spring Boot, Kafka, MQTT, and Redis</span>.
+              Experienced Software Specialist with <strong style={{ color: '#fff' }}>{exp.liveDurationString}</strong> across <strong style={{ color: 'var(--accent-cyan)' }}>Automotive IoT</strong> (Tata Elxsi - {TATA_ELXSI_YEARS_LABEL}), <strong style={{ color: 'var(--accent-emerald)' }}>Telecom OSS/BSS SOM</strong> (6D Tech), and <strong style={{ color: 'var(--accent-amber)' }}>Smart Grid Cloud</strong> (Bosch). Expert in building distributed microservices using <span style={{ color: '#fff' }}>Java, Spring Boot, Kafka, MQTT, and Redis</span>.
             </p>
 
             {/* 3 Domain Quick-Cards Row */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', marginTop: '1.25rem' }}>
+            <div className="domain-card-grid">
               <button
                 onClick={() => handleTabChange('iot')}
                 className={`domain-card-btn ${hudTab === 'iot' ? 'active-iot' : ''}`}
+                aria-pressed={hudTab === 'iot'}
               >
                 <div style={{ color: 'var(--accent-cyan)', fontFamily: 'var(--font-mono)', fontSize: '0.65rem', fontWeight: 700 }}>🚗 AUTO IOT</div>
                 <div style={{ color: '#fff', fontSize: '0.78rem', fontWeight: 700, marginTop: '2px' }}>Tata Elxsi</div>
-                <div style={{ color: 'var(--text-muted)', fontSize: '0.62rem', fontFamily: 'var(--font-mono)' }}>3.2 Yrs • FOTA & MQTT</div>
+                <div style={{ color: 'var(--text-muted)', fontSize: '0.62rem', fontFamily: 'var(--font-mono)' }}>{TATA_ELXSI_YEARS_LABEL} • FOTA & MQTT</div>
               </button>
 
               <button
                 onClick={() => handleTabChange('telecom')}
                 className={`domain-card-btn ${hudTab === 'telecom' ? 'active-telecom' : ''}`}
+                aria-pressed={hudTab === 'telecom'}
               >
                 <div style={{ color: 'var(--accent-emerald)', fontFamily: 'var(--font-mono)', fontSize: '0.65rem', fontWeight: 700 }}>📡 TELECOM SOM</div>
                 <div style={{ color: '#fff', fontSize: '0.78rem', fontWeight: 700, marginTop: '2px' }}>6D Technologies</div>
@@ -148,6 +152,7 @@ export default function Hero() {
               <button
                 onClick={() => handleTabChange('smartgrid')}
                 className={`domain-card-btn ${hudTab === 'smartgrid' ? 'active-smartgrid' : ''}`}
+                aria-pressed={hudTab === 'smartgrid'}
               >
                 <div style={{ color: 'var(--accent-amber)', fontFamily: 'var(--font-mono)', fontSize: '0.65rem', fontWeight: 700 }}>⚡ SMART GRID</div>
                 <div style={{ color: '#fff', fontSize: '0.78rem', fontWeight: 700, marginTop: '2px' }}>Bosch Engineering</div>
@@ -164,7 +169,7 @@ export default function Hero() {
                 style={{ padding: '0.7rem 1.4rem', fontSize: '0.78rem' }}
               >
                 <i className="fa-solid fa-play" style={{ fontSize: '0.7rem' }} />
-                <span>INTERACTIVE LIVE LAB</span>
+                <span>INTERACTIVE SIMULATION LAB</span>
               </a>
 
               <a
@@ -221,7 +226,7 @@ export default function Hero() {
                 </div>
                 <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <i className="fa-solid fa-server" style={{ fontSize: '0.65rem', color: 'var(--accent-emerald)' }} />
-                  <span>Siddesh-System // ap-south-1</span>
+                  <span>Siddesh-System // Portfolio</span>
                 </div>
                 <span style={{
                   fontFamily: 'var(--font-mono)', fontSize: '0.62rem', color: 'var(--accent-emerald)',
@@ -257,7 +262,7 @@ export default function Hero() {
                     <div style={{ color: '#fff', fontWeight: 800, fontSize: '0.92rem', letterSpacing: '-0.02em' }}>Siddesh Veerappa Chavadi</div>
                     <div style={{ color: 'var(--accent-emerald)', fontSize: '0.74rem', fontWeight: 600 }}>Software Specialist</div>
                     <div style={{ color: 'var(--text-dim)', fontSize: '0.64rem', marginTop: '2px' }}>
-                      Bengaluru, India (IST) • {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                      Bengaluru, India (IST) • {now.toLocaleTimeString([], { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                     </div>
                   </div>
                 </div>
@@ -334,7 +339,7 @@ export default function Hero() {
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                           <span style={{ color: 'var(--text-muted)' }}>Company:</span>
-                          <span style={{ color: 'var(--accent-cyan)', fontWeight: 700 }}>Tata Elxsi (3.2 Years)</span>
+                          <span style={{ color: 'var(--accent-cyan)', fontWeight: 700 }}>Tata Elxsi (3+ Years)</span>
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                           <span style={{ color: 'var(--text-muted)' }}>Focus:</span>
@@ -436,6 +441,21 @@ export default function Hero() {
         .hero-title { font-size: 2.35rem; }
         .hero-right { display: block; }
 
+        .rotating-title-shell {
+          min-height: 44px;
+          margin-top: 0.75rem;
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+        }
+
+        .domain-card-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 8px;
+          margin-top: 1.25rem;
+        }
+
         .telemetry-dashboard-card {
           border-radius: var(--radius-lg);
           border: 1px solid rgba(28, 39, 60, 0.85);
@@ -493,6 +513,7 @@ export default function Hero() {
 
         @media (min-width: 640px) {
           .hero-title { font-size: 3.25rem; }
+          .domain-card-grid { grid-template-columns: repeat(3, 1fr); }
         }
 
         @media (min-width: 1024px) {

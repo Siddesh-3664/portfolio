@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-seven-alpha-swzri0ij0f.vercel.app/sitemap.xml

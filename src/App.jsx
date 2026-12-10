@@ -49,6 +49,36 @@ export default function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handlePaletteShortcut = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+      }
+    };
+    window.addEventListener('keydown', handlePaletteShortcut);
+    return () => window.removeEventListener('keydown', handlePaletteShortcut);
+  }, []);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || hash.length <= 1) return undefined;
+
+    const timer = window.setTimeout(() => {
+      try {
+        const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+        if (target) {
+          const top = target.getBoundingClientRect().top + window.scrollY - 78;
+          window.scrollTo(0, top);
+        }
+      } catch {
+        // Ignore malformed hash fragments.
+      }
+    }, 350);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
   const showToast = (msg) => {
     playSuccessSound();
     setToastMessage(msg);

@@ -8,12 +8,12 @@ const SYSTEMS = [
     icon: 'fa-car-side',
     color: 'var(--accent-cyan)',
     bg: 'rgba(6, 182, 212, 0.1)',
-    domain: 'Automotive IoT Platform (Tata Elxsi - 3.2 Yrs)',
+    domain: 'Automotive IoT Platform (Tata Elxsi)',
     title: 'Connected Vehicle Platform & FOTA Engine',
-    desc: 'Production connected vehicle architecture enabling real-time telemetry streaming and remote Firmware Over-The-Air (FOTA) updates for thousands of automotive ECUs.',
+    desc: 'Connected vehicle architecture enabling real-time telemetry streaming and remote Firmware Over-The-Air (FOTA) update orchestration for automotive ECUs.',
     metrics: [
       { label: 'Protocols', value: 'MQTT / TLS, REST' },
-      { label: 'Latency', value: '< 1ms Redis L2 Cache' },
+      { label: 'Caching', value: 'Redis L2 Distributed Cache' },
       { label: 'Event Bus', value: 'Apache Kafka Partitioned' },
     ],
     pipeline: {
@@ -30,10 +30,10 @@ const SYSTEMS = [
     bg: 'rgba(16, 185, 129, 0.1)',
     domain: 'Telecom OSS/BSS Core (6D Technologies)',
     title: 'Telecom Service Order Management (SOM)',
-    desc: 'High-throughput order lifecycle orchestration engine decomposing complex telecom requests into orchestrated microservice workflows with zero-loss state persistence.',
+    desc: 'Order lifecycle orchestration engine decomposing complex telecom requests into orchestrated microservice workflows with durable state persistence.',
     metrics: [
       { label: 'Framework', value: 'Spring Boot 3.x' },
-      { label: 'Throughput', value: 'High-Volume Telecom SOM' },
+      { label: 'Throughput', value: 'Telecom SOM Workflows' },
       { label: 'AI Accelerators', value: 'Devin & Windsurf IDE' },
     ],
     pipeline: {
@@ -49,7 +49,7 @@ const SYSTEMS = [
     color: 'var(--accent-amber)',
     bg: 'rgba(245, 158, 11, 0.1)',
     domain: 'Smart Grid & Cloud (Intelliswift / Bosch)',
-    title: 'Smart Meter IoT & Zero-Downtime DB Migration',
+    title: 'Smart Meter IoT & Database Migration',
     desc: 'Cloud interaction platform for smart energy meter grids. Engineered automated cron job aggregators and executed seamless database migration from MySQL to PostgreSQL.',
     metrics: [
       { label: 'Migration', value: 'MySQL ➔ PostgreSQL' },
@@ -88,10 +88,10 @@ export default function Systems() {
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-            <button onClick={() => setActiveTab('all')} className={`domain-tab ${activeTab === 'all' ? 'active' : ''}`}>All 3 Systems</button>
-            <button onClick={() => setActiveTab('iot')} className={`domain-tab ${activeTab === 'iot' ? 'active' : ''}`}>🚗 Connected Vehicle</button>
-            <button onClick={() => setActiveTab('telecom')} className={`domain-tab ${activeTab === 'telecom' ? 'active' : ''}`}>📡 Telecom SOM</button>
-            <button onClick={() => setActiveTab('smartgrid')} className={`domain-tab ${activeTab === 'smartgrid' ? 'active' : ''}`}>⚡ Smart Grid</button>
+            <button onClick={() => setActiveTab('all')} className={`domain-tab ${activeTab === 'all' ? 'active' : ''}`} aria-pressed={activeTab === 'all'}>All 3 Systems</button>
+            <button onClick={() => setActiveTab('iot')} className={`domain-tab ${activeTab === 'iot' ? 'active' : ''}`} aria-pressed={activeTab === 'iot'}>🚗 Connected Vehicle</button>
+            <button onClick={() => setActiveTab('telecom')} className={`domain-tab ${activeTab === 'telecom' ? 'active' : ''}`} aria-pressed={activeTab === 'telecom'}>📡 Telecom SOM</button>
+            <button onClick={() => setActiveTab('smartgrid')} className={`domain-tab ${activeTab === 'smartgrid' ? 'active' : ''}`} aria-pressed={activeTab === 'smartgrid'}>⚡ Smart Grid</button>
           </div>
         </div>
 
@@ -128,7 +128,7 @@ export default function Systems() {
                     fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: sys.color,
                     background: `${sys.color}15`, padding: '3px 10px', borderRadius: '4px',
                     border: `1px solid ${sys.color}30`, fontWeight: 700,
-                  }}>PRODUCTION VERIFIED</span>
+                  }}>SYSTEM OVERVIEW</span>
                 </div>
 
                 <div style={{ fontSize: '0.68rem', fontFamily: 'var(--font-mono)', color: sys.color, fontWeight: 700, textTransform: 'uppercase' }}>

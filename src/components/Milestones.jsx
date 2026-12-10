@@ -1,11 +1,11 @@
 import { motion } from 'framer-motion';
 import useInView from '../hooks/useInView';
-import { getTotalCareerExperience } from '../utils/experienceCalculator';
+import { TATA_ELXSI_YEARS_LABEL } from '../utils/experienceCalculator';
 
 const STATS = [
   {
     icon: 'fa-car-side',
-    value: '3.2+ Yrs',
+    value: TATA_ELXSI_YEARS_LABEL,
     label: 'Automotive IoT & FOTA',
     sublabel: 'Tata Elxsi Core Platform',
     color: 'var(--accent-cyan)',
@@ -13,25 +13,25 @@ const STATS = [
   },
   {
     icon: 'fa-bolt',
-    value: '100k+ TPS',
-    label: 'Kafka Event Ingestion',
-    sublabel: 'Zero-Loss Stream Scaling',
+    value: 'Event-Driven',
+    label: 'Kafka Stream Architecture',
+    sublabel: 'Partitioned Stream Design',
     color: 'var(--accent-purple)',
     borderColor: 'rgba(168, 85, 247, 0.3)',
   },
   {
     icon: 'fa-database',
-    value: '< 1.0 ms',
-    label: 'Redis L2 Cache Latency',
-    sublabel: '99.6% Cache Hit Ratio',
+    value: 'Low-Latency',
+    label: 'Redis L2 Caching',
+    sublabel: 'Distributed State Access',
     color: 'var(--accent-emerald)',
     borderColor: 'rgba(16, 185, 129, 0.3)',
   },
   {
     icon: 'fa-server',
-    value: '100%',
-    label: 'Zero-Downtime DB Migration',
-    sublabel: 'MySQL ➔ PostgreSQL (Bosch)',
+    value: 'MySQL ➔ PostgreSQL',
+    label: 'Database Migration',
+    sublabel: 'Smart Grid Platform (Bosch)',
     color: 'var(--accent-amber)',
     borderColor: 'rgba(245, 158, 11, 0.3)',
   },
@@ -39,7 +39,6 @@ const STATS = [
 
 export default function Milestones() {
   const [ref, inView] = useInView({ threshold: 0.1 });
-  const exp = getTotalCareerExperience();
 
   return (
     <section style={{ padding: '2rem 0', position: 'relative', zIndex: 12 }}>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getTotalCareerExperience } from '../utils/experienceCalculator';
 
@@ -6,13 +7,15 @@ export default function CommandPalette({ isOpen, onClose }) {
   const [query, setQuery] = useState('');
   const [selectedIdx, setSelectedIdx] = useState(0);
   const inputRef = useRef(null);
+  const cardRef = useRef(null);
+  const restoreFocusRef = useRef(null);
 
   const exp = getTotalCareerExperience();
 
   const NAV_ITEMS = [
     { href: '#about', label: 'About & 3 Domain Pillars', tag: 'OVERVIEW', icon: 'fa-solid fa-layer-group', color: 'var(--accent-emerald)' },
     { href: '#experience', label: 'Work Experience (6D Tech, Bosch, Tata Elxsi)', tag: exp.totalYearsFormatted, icon: 'fa-solid fa-briefcase', color: 'var(--accent-cyan)' },
-    { href: '#simulators', label: 'Interactive Multi-Domain Simulation Lab', tag: 'LIVE LAB', icon: 'fa-solid fa-flask', color: 'var(--accent-amber)' },
+    { href: '#simulators', label: 'Interactive Multi-Domain Simulation Lab', tag: 'SIMULATION LAB', icon: 'fa-solid fa-flask', color: 'var(--accent-amber)' },
     { href: '#architecture-hub', label: 'Architecture Topology & Code Blueprint', tag: 'CODE HUBS', icon: 'fa-solid fa-diagram-project', color: 'var(--accent-purple)' },
     { href: '#systems', label: 'Enterprise Systems Architecture & Pipelines', tag: 'SYSTEMS', icon: 'fa-solid fa-network-wired', color: 'var(--accent-cyan)' },
     { href: '#skills', label: 'Technical Skills Matrix & Stack', tag: 'SKILLS', icon: 'fa-solid fa-code', color: 'var(--accent-emerald)' },
@@ -28,23 +31,39 @@ export default function CommandPalette({ isOpen, onClose }) {
 
   useEffect(() => {
     if (isOpen) {
+      restoreFocusRef.current = document.activeElement;
       setQuery('');
       setSelectedIdx(0);
       setTimeout(() => inputRef.current?.focus(), 50);
+      return undefined;
     }
+
+    if (restoreFocusRef.current instanceof HTMLElement) {
+      restoreFocusRef.current.focus();
+      restoreFocusRef.current = null;
+    }
+    return undefined;
   }, [isOpen]);
 
   useEffect(() => {
+    if (!isOpen) return undefined;
+
     const handleKeyDown = (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-        e.preventDefault();
-        if (isOpen) onClose();
-        else window.dispatchEvent(new CustomEvent('open-palette'));
-      }
-      if (!isOpen) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
+      } else if (e.key === 'Tab') {
+        const focusable = cardRef.current?.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])');
+        if (!focusable?.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
         setSelectedIdx((prev) => (prev + 1) % (filtered.length || 1));
@@ -77,7 +96,11 @@ export default function CommandPalette({ isOpen, onClose }) {
           }}
         >
           <motion.div
+            ref={cardRef}
             className="palette-card"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Portfolio command palette"
             initial={{ scale: 0.95, opacity: 0, y: -20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.95, opacity: 0, y: -20 }}
@@ -95,6 +118,7 @@ export default function CommandPalette({ isOpen, onClose }) {
                   setSelectedIdx(0);
                 }}
                 placeholder="Type a section or command (e.g. IoT, Experience, Skills, Lab)..."
+                aria-label="Search portfolio sections"
                 style={{
                   flex: 1,
                   background: 'transparent',
@@ -111,10 +135,10 @@ export default function CommandPalette({ isOpen, onClose }) {
             </div>
 
             {/* List */}
-            <div style={{ maxHeight: '320px', overflowY: 'auto', padding: '8px' }}>
+            <div role="listbox" aria-label="Portfolio sections" style={{ maxHeight: '320px', overflowY: 'auto', padding: '8px' }}>
               {filtered.length === 0 ? (
                 <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
-                  No matching sections found for "{query}"
+                  No matching sections found for &quot;{query}&quot;
                 </div>
               ) : (
                 filtered.map((item, index) => (
@@ -123,6 +147,8 @@ export default function CommandPalette({ isOpen, onClose }) {
                     href={item.href}
                     onClick={onClose}
                     className="palette-item"
+                    role="option"
+                    aria-selected={index === selectedIdx}
                     style={{
                       background: index === selectedIdx ? 'var(--surface-card-hover)' : 'transparent',
                       borderLeft: index === selectedIdx ? `3px solid ${item.color}` : '3px solid transparent',
@@ -168,3 +194,7 @@ export default function CommandPalette({ isOpen, onClose }) {
     </AnimatePresence>
   );
 }
+CommandPalette.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onClose: PropTypes.func.isRequired,
+};

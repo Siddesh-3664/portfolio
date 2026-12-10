@@ -45,8 +45,8 @@
   /* ── Typography & Text Colors ── */
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
-  --text-muted: #64748b;
-  --text-dim: #475569;
+  --text-muted: #94a3b8;
+  --text-dim: #7f93aa;
 
   --font-heading: 'Space Grotesk', 'Inter', -apple-system, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, sans-serif;
@@ -166,6 +166,7 @@ a {
 .section {
   padding: 3rem 0;
   position: relative;
+  scroll-margin-top: 78px;
 }
 
 @media (min-width: 768px) {
@@ -196,6 +197,14 @@ a {
   height: 1px;
   flex: 1;
   background: linear-gradient(90deg, var(--border-dim) 0%, transparent 100%);
+}
+
+
+@media (max-width: 639px) {
+  .section-label {
+    white-space: normal;
+    line-height: 1.45;
+  }
 }
 
 /* ── Text Gradients ── */
@@ -231,7 +240,7 @@ a {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.7rem 1.35rem;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, var(--accent-emerald-light) 0%, var(--accent-emerald) 100%);
   color: #03201a;
   border: 1px solid var(--accent-emerald-light);
   border-radius: var(--radius-md);
@@ -241,17 +250,17 @@ a {
   letter-spacing: 0.02em;
   cursor: pointer;
   transition: all 0.25s var(--ease-spring);
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 4px 14px var(--accent-emerald-glow);
   text-decoration: none;
   white-space: nowrap;
   min-height: 44px;
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  background: linear-gradient(135deg, var(--accent-emerald-light) 0%, var(--accent-emerald) 100%);
   color: #021813;
   transform: translateY(-1.5px);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 6px 20px var(--accent-emerald-glow);
 }
 
 .btn-primary:active {
@@ -676,7 +685,7 @@ a {
 .back-to-top:hover {
   color: var(--accent-emerald);
   border-color: var(--accent-emerald);
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 4px 14px var(--accent-emerald-glow);
 }
 
 /* ── Animations ── */
@@ -764,4 +773,46 @@ a {
 
 .palette-item:hover {
   background: var(--surface-card-hover);
+}
+
+
+#hero {
+  scroll-margin-top: 78px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+
+button {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .marquee-track,
+  .animate-pulse-dot {
+    animation: none !important;
+  }
 }

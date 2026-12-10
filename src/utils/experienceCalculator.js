@@ -3,19 +3,42 @@
  * Calculates exact career durations dynamically based on joining dates.
  */
 
-// Timeline constants
-export const CAREER_START_DATE = new Date('2021-06-01T00:00:00'); // Tata Elxsi start
+// Timeline constants. End dates are exclusive so month boundaries calculate cleanly.
+export const CAREER_START_DATE = new Date('2021-06-01T00:00:00');
 export const TATA_ELXSI_START = new Date('2021-06-01T00:00:00');
-export const TATA_ELXSI_END = new Date('2024-08-31T23:59:59');
+export const TATA_ELXSI_END = new Date('2024-09-01T00:00:00');
 
 export const BOSCH_START = new Date('2024-09-01T00:00:00');
-export const BOSCH_END = new Date('2025-02-28T23:59:59');
+export const BOSCH_END = new Date('2025-03-01T00:00:00');
 
 export const SIXD_TECH_START = new Date('2025-03-01T00:00:00');
 
+const pluralize = (value, singular, plural) => `${value} ${value === 1 ? singular : plural}`;
+
+export function formatDurationParts({ years, months, days }) {
+  const parts = [];
+  if (years > 0) parts.push(pluralize(years, 'Year', 'Years'));
+  if (months > 0) parts.push(pluralize(months, 'Month', 'Months'));
+  if (days > 0 || parts.length === 0) parts.push(pluralize(days, 'Day', 'Days'));
+  return parts.join(', ');
+}
+
 export function calculateExperience(startDate, endDate = new Date()) {
   const diffMs = endDate.getTime() - startDate.getTime();
-  if (diffMs <= 0) return { years: 0, months: 0, days: 0, hours: 0, totalYearsFormatted: '0.0 Yrs' };
+  if (diffMs <= 0) {
+    return {
+      years: 0,
+      months: 0,
+      days: 0,
+      hours: 0,
+      totalYearsFormatted: '0.0 Yrs',
+      totalYearsDecimal: 0,
+      detailedString: '0y 0m 0d',
+      liveDurationString: '0 Days',
+      fullString: '0 Days',
+      compactString: '0d',
+    };
+  }
 
   const start = new Date(startDate);
   const end = new Date(endDate);
@@ -26,9 +49,8 @@ export function calculateExperience(startDate, endDate = new Date()) {
 
   if (days < 0) {
     months -= 1;
-    // Days in previous month
-    const prevMonthLastDay = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
-    days += prevMonthLastDay;
+    const previousMonthLastDay = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+    days += previousMonthLastDay;
   }
 
   if (months < 0) {
@@ -36,51 +58,36 @@ export function calculateExperience(startDate, endDate = new Date()) {
     months += 12;
   }
 
-  const hours = end.getHours();
-  const totalYearsDecimal = (years + (months / 12) + (days / 365.25)).toFixed(1);
+  const totalDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+  const totalYearsDecimal = (totalDays / 365.25).toFixed(1);
+  const fullString = formatDurationParts({ years, months, days });
+  const compactParts = [];
+  if (years > 0) compactParts.push(`${years}y`);
+  if (months > 0) compactParts.push(`${months}m`);
+  if (days > 0 && years === 0) compactParts.push(`${days}d`);
+  const compactString = compactParts.length > 0 ? compactParts.join(' ') : `${days}d`;
 
   return {
     years,
     months,
     days,
-    hours,
+    hours: end.getHours(),
     totalYearsFormatted: `${totalYearsDecimal}+ Yrs`,
     totalYearsDecimal: parseFloat(totalYearsDecimal),
     detailedString: `${years}y ${months}m ${days}d`,
-    liveDurationString: `${years} Yrs, ${months} Mos, ${days} Days`,
+    liveDurationString: fullString,
+    fullString,
+    compactString,
   };
 }
 
 export function getTotalCareerExperience() {
-  // Tata Elxsi duration
-  const tataMs = TATA_ELXSI_END.getTime() - TATA_ELXSI_START.getTime();
-  // Bosch duration
-  const boschMs = BOSCH_END.getTime() - BOSCH_START.getTime();
-  // 6D Tech duration (live)
-  const sixdMs = Math.max(0, new Date().getTime() - SIXD_TECH_START.getTime());
-
-  const totalMs = tataMs + boschMs + sixdMs;
-  const totalDays = Math.floor(totalMs / (1000 * 60 * 60 * 24));
-  
-  const years = Math.floor(totalDays / 365.25);
-  const remainingDays = Math.floor(totalDays % 365.25);
-  const months = Math.floor(remainingDays / 30.4375);
-  const days = Math.floor(remainingDays % 30.4375);
-  const hours = new Date().getHours();
-
-  const totalYearsDecimal = (years + (months / 12) + (days / 365.25)).toFixed(1);
-
-  return {
-    years,
-    months,
-    days,
-    hours,
-    totalYearsFormatted: `${totalYearsDecimal}+ Yrs`,
-    totalYearsDecimal: parseFloat(totalYearsDecimal),
-    detailedString: `${years}y ${months}m ${days}d`,
-    liveDurationString: `${years} Yrs, ${months} Mos, ${days} Days`,
-  };
+  return calculateExperience(CAREER_START_DATE, new Date());
 }
+
+// Rounded-down whole-years label for the completed Tata Elxsi role (e.g. "3+ Yrs").
+// Derived from the role start/end constants above so all display strings share one source.
+export const TATA_ELXSI_YEARS_LABEL = `${calculateExperience(TATA_ELXSI_START, TATA_ELXSI_END).years}+ Yrs`;
 
 export function getRoleDurations() {
   const currentRole = calculateExperience(SIXD_TECH_START);
@@ -90,18 +97,21 @@ export function getRoleDurations() {
   return {
     sixdTech: {
       dateRange: 'Mar 2025 – Present',
-      calculatedDuration: `${currentRole.years > 0 ? `${currentRole.years}y ` : ''}${currentRole.months}m ${currentRole.days}d (Live)`,
-      fullString: `${currentRole.months} Months, ${currentRole.days} Days`,
+      calculatedDuration: `${currentRole.detailedString} (Live)`,
+      fullString: currentRole.fullString,
+      compactString: currentRole.compactString,
     },
     bosch: {
       dateRange: 'Sep 2024 – Feb 2025',
-      calculatedDuration: '6 Months',
-      fullString: '6 Months (Sep 2024 – Feb 2025)',
+      calculatedDuration: boschRole.fullString,
+      fullString: `${boschRole.fullString} (Sep 2024 – Feb 2025)`,
+      compactString: boschRole.compactString,
     },
     tataElxsi: {
       dateRange: 'Jun 2021 – Aug 2024',
-      calculatedDuration: '3.2 Years',
-      fullString: '3 Years, 3 Months (3.2 Yrs)',
+      calculatedDuration: tataRole.fullString,
+      fullString: `${tataRole.fullString} (Jun 2021 – Aug 2024)`,
+      compactString: tataRole.compactString,
     },
   };
 }

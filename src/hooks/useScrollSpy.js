@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-export default function useScrollSpy(sectionIds, offset = 200) {
+export default function useScrollSpy(sectionIds) {
   const [activeId, setActiveId] = useState('');
 
   useEffect(() => {

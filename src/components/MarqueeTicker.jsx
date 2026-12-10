@@ -4,9 +4,9 @@ const MARQUEE_ITEMS = [
   { icon: 'fa-gauge-high', label: 'Smart Grid Cloud & DB Migration', color: 'var(--accent-amber)' },
   { icon: 'fa-leaf', label: 'Java & Spring Boot 3.x Microservices', color: 'var(--accent-emerald)' },
   { icon: 'fa-bolt', label: 'Apache Kafka Partitioned Streams', color: 'var(--accent-purple)' },
-  { icon: 'fa-database', label: 'Sub-ms Redis L2 Distributed Caching', color: 'var(--accent-rose)' },
+  { icon: 'fa-database', label: 'Redis L2 Distributed Caching', color: 'var(--accent-rose)' },
   { icon: 'fa-wand-magic-sparkles', label: 'Devin AI & Windsurf IDE Workflows', color: 'var(--accent-cyan)' },
-  { icon: 'fa-shield-halved', label: 'Zero-Downtime PostgreSQL Architecture', color: 'var(--accent-amber)' },
+  { icon: 'fa-shield-halved', label: 'PostgreSQL Migration Architecture', color: 'var(--accent-amber)' },
 ];
 
 export default function MarqueeTicker() {

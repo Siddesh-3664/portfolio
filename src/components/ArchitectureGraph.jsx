@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import useInView from '../hooks/useInView';
 import { playClickSound } from '../utils/soundFx';
 
@@ -11,8 +11,8 @@ const ARCH_NODES = [
     icon: 'fa-car-side',
     color: 'var(--accent-cyan)',
     badge: 'INGESTION LAYER',
-    throughput: '50,000+ Packets/sec',
-    latency: '< 15ms Network RTT',
+    throughput: 'Telemetry / FOTA Control',
+    latency: 'MQTT over TLS Transport',
     protocol: 'MQTT over TLS 1.3 / TCP',
     desc: 'Handles real-time bidirectional telemetry streaming and remote Firmware Over-The-Air (FOTA) binary dispatch to connected vehicle ECUs.',
     codeSnippet: `// Vehicle Telemetry & FOTA Trigger Dispatch
@@ -37,10 +37,10 @@ public class FotaOrchestrationService {
     icon: 'fa-bolt',
     color: 'var(--accent-purple)',
     badge: 'EVENT STREAMING',
-    throughput: '100,000+ msgs/sec',
-    latency: 'Sub-millisecond Partition Sink',
+    throughput: 'Partitioned Event Streams',
+    latency: 'Ordered Partition Processing',
     protocol: 'Kafka Binary Protocol / Snappy',
-    desc: 'High-throughput partitioned event queues decoupling microservices across Telecom SOM, Automotive FOTA, and Smart Grid pipelines with zero message loss.',
+    desc: 'High-throughput partitioned event queues decoupling microservices across Telecom SOM, Automotive FOTA, and Smart Grid pipelines with durable broker persistence.',
     codeSnippet: `// Kafka Partitioned Stream Consumer with Dead-Letter-Queue
 @Component
 public class TelecomOrderEventConsumer {
@@ -62,8 +62,8 @@ public class TelecomOrderEventConsumer {
     icon: 'fa-leaf',
     color: 'var(--accent-emerald)',
     badge: 'ORCHESTRATION ENGINE',
-    throughput: '15,000 TPS / Instance',
-    latency: '12ms Service Processing',
+    throughput: 'Order Lifecycle Orchestration',
+    latency: 'Stateful Workflow Execution',
     protocol: 'RESTful JSON / Spring Cloud',
     desc: 'Fault-tolerant microservice layer managing order lifecycles, rule evaluations, distributed transactions, and external BSS integration.',
     codeSnippet: `// Telecom SOM Order Lifecycle State Machine
@@ -82,15 +82,15 @@ public class ServiceOrderController {
   {
     id: 'redis_cache',
     name: 'Redis L2 Distributed Cache',
-    domain: 'Sub-ms Caching (Tata Elxsi / 6D Tech)',
+    domain: 'Low-Latency Caching (Tata Elxsi / 6D Tech)',
     icon: 'fa-database',
     color: 'var(--accent-rose)',
     badge: 'CACHING & LOCKS',
-    throughput: '150,000 Ops/sec',
-    latency: '0.8ms Read / Write Latency',
+    throughput: 'Distributed State Caching',
+    latency: 'Low-Latency State Access',
     protocol: 'RESP Protocol / Redis Cluster',
-    desc: 'In-memory distributed cache providing sub-millisecond vehicle telemetry lookups, distributed locks, and order state synchronization.',
-    codeSnippet: `// Distributed Lock & Sub-ms State Retrieval
+    desc: 'In-memory distributed cache providing low-latency vehicle telemetry lookups, distributed locks, and order state synchronization.',
+    codeSnippet: `// Distributed Lock & Cached State Retrieval
 @Service
 public class RedisStateCacheManager {
     private final RedissonClient redisson;
@@ -109,9 +109,9 @@ public class RedisStateCacheManager {
     color: 'var(--accent-amber)',
     badge: 'PERSISTENCE & AUDIT',
     throughput: 'Optimized Batch Ingestion',
-    latency: 'Zero-Downtime Replication',
+    latency: 'Controlled Schema Migration',
     protocol: 'JDBC / Cassandra Native',
-    desc: 'Zero-downtime database architecture migrated from MySQL to PostgreSQL with optimized indexing, time-series tables, and Cassandra audit logging.',
+    desc: 'Database architecture migrated from MySQL to PostgreSQL with optimized indexing, time-series tables, and Cassandra audit logging.',
     codeSnippet: `// Automated Smart Grid Batch Sink & Cassandra Audit Log
 @Repository
 public class SmartGridBatchRepository {
@@ -128,7 +128,7 @@ public class SmartGridBatchRepository {
 ];
 
 export default function ArchitectureGraph() {
-  const [ref, inView] = useInView({ threshold: 0.08 });
+  const [ref] = useInView({ threshold: 0.08 });
   const [selectedNodeId, setSelectedNodeId] = useState('mqtt_iot');
   const [copied, setCopied] = useState(false);
 
@@ -248,17 +248,17 @@ export default function ArchitectureGraph() {
               {/* Specs Metric Grid */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
                 <div style={{ padding: '10px 12px', borderRadius: '8px', background: 'var(--surface-dark)', border: '1px solid var(--border-dim)' }}>
-                  <div style={{ fontSize: '0.6rem', fontFamily: 'var(--font-mono)', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Throughput Capacity</div>
+                  <div style={{ fontSize: '0.6rem', fontFamily: 'var(--font-mono)', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Architecture Focus</div>
                   <div style={{ fontSize: '0.85rem', fontFamily: 'var(--font-mono)', color: activeNode.color, fontWeight: 700, marginTop: '2px' }}>{activeNode.throughput}</div>
                 </div>
                 <div style={{ padding: '10px 12px', borderRadius: '8px', background: 'var(--surface-dark)', border: '1px solid var(--border-dim)' }}>
-                  <div style={{ fontSize: '0.6rem', fontFamily: 'var(--font-mono)', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Latency Profile</div>
+                  <div style={{ fontSize: '0.6rem', fontFamily: 'var(--font-mono)', color: 'var(--text-dim)', textTransform: 'uppercase' }}>Implementation Detail</div>
                   <div style={{ fontSize: '0.85rem', fontFamily: 'var(--font-mono)', color: '#fff', fontWeight: 700, marginTop: '2px' }}>{activeNode.latency}</div>
                 </div>
               </div>
             </div>
 
-            {/* Right: Production Code Blueprint */}
+            {/* Right: Illustrative Code Blueprint */}
             <div style={{ background: 'var(--surface-dark)', borderRadius: '12px', border: '1px solid var(--border-dim)', overflow: 'hidden' }}>
               <div style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -269,7 +269,7 @@ export default function ArchitectureGraph() {
                   <span className="terminal-dot yellow" style={{ width: '8px', height: '8px' }} />
                   <span className="terminal-dot green" style={{ width: '8px', height: '8px' }} />
                   <span style={{ fontSize: '0.65rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginLeft: '4px' }}>
-                    production-architecture-snippet.java
+                    illustrative-architecture-snippet.java
                   </span>
                 </div>
                 <button
@@ -300,6 +300,7 @@ export default function ArchitectureGraph() {
       </div>
 
       <style>{`
+        .arch-inspector-grid > * { min-width: 0; }
         @media (min-width: 1024px) {
           .arch-inspector-grid { grid-template-columns: 1fr 1.3fr !important; }
         }

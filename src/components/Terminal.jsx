@@ -1,17 +1,25 @@
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import useInView from '../hooks/useInView';
-import { getTotalCareerExperience } from '../utils/experienceCalculator';
+import { getTotalCareerExperience, getRoleDurations, TATA_ELXSI_YEARS_LABEL } from '../utils/experienceCalculator';
 import { playClickSound } from '../utils/soundFx';
 
 const SUGGESTIONS = ['help', 'iot', 'telecom', 'smartgrid', 'fota', 'som', 'kafka', 'experience', 'skills', 'bench', 'education', 'contact'];
 
+const escapeHtml = (value) => value
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;');
+
 const getCommands = () => {
   const exp = getTotalCareerExperience();
+  const roles = getRoleDurations();
   return {
     help: () => `
 <span style="color:var(--accent-emerald);font-weight:bold">Siddesh-CLI v5.2 — Available Commands:</span>
-  <span style="color:var(--accent-cyan);font-weight:bold">iot</span>         - Automotive Connected Vehicle Platform & FOTA architecture (Tata Elxsi - 3.2Y)
+  <span style="color:var(--accent-cyan);font-weight:bold">iot</span>         - Automotive Connected Vehicle Platform & FOTA architecture (Tata Elxsi - ${roles.tataElxsi.compactString})
   <span style="color:var(--accent-emerald);font-weight:bold">telecom</span>     - Telecom OSS/BSS SOM & Kafka microservices architecture (6D Tech)
   <span style="color:var(--accent-amber);font-weight:bold">smartgrid</span>   - Smart Meter IoT, Cron aggregation & PostgreSQL migration (Bosch)
   <span style="color:var(--accent-cyan);font-weight:bold">fota</span>        - Firmware Over-The-Air (FOTA) trigger API details & MQTT protocol
@@ -19,16 +27,16 @@ const getCommands = () => {
   <span style="color:var(--accent-purple);font-weight:bold">kafka</span>       - Apache Kafka partitioned event streaming & consumer scaling
   <span style="color:var(--text-secondary);font-weight:bold">experience</span>  - Full ${exp.totalYearsFormatted} (${exp.liveDurationString}) work history & enterprise impact
   <span style="color:var(--text-secondary);font-weight:bold">skills</span>      - Comprehensive technical skills matrix & proficiency
-  <span style="color:var(--accent-emerald);font-weight:bold">bench</span>       - Run real-time cluster benchmark simulation
+  <span style="color:var(--accent-emerald);font-weight:bold">bench</span>       - View illustrative event-stream benchmark example
   <span style="color:var(--text-secondary);font-weight:bold">education</span>   - Academic credentials (B.E., Class XII, Class X)
   <span style="color:var(--text-secondary);font-weight:bold">contact</span>     - Direct channels, email, phone & social profiles
   <span style="color:var(--accent-rose);font-weight:bold">clear</span>       - Clear shell output buffer`,
 
     iot: () => `
-<strong style="color:var(--accent-cyan)">🚗 Automotive Connected Vehicle Platform & FOTA (Tata Elxsi - 3.2 Yrs):</strong>
+<strong style="color:var(--accent-cyan)">🚗 Automotive Connected Vehicle Platform & FOTA (Tata Elxsi - ${roles.tataElxsi.compactString}):</strong>
 • Built Firmware Over-The-Air (FOTA) trigger APIs and Northbound/Southbound microservice cloud infrastructure.
 • Integrated MQTT protocol for bidirectional real-time vehicle-to-cloud communication.
-• Implemented sub-millisecond vehicle state caching with Redis L2 cache layer (Hit ratio: 99.6%).
+• Implemented low-latency vehicle state caching with a Redis L2 cache layer.
 • Built asynchronous, decoupled microservice event buses using Apache Kafka.
 • Developed automated cron job schedulers for platform health checks and vehicle state optimization.`,
 
@@ -44,13 +52,13 @@ const getCommands = () => {
 <strong style="color:var(--accent-amber)">⚡ Smart Grid & Smart Meter IoT (Intelliswift / Bosch):</strong>
 • Developed RESTful interaction APIs for smart energy meter cloud infrastructure.
 • Automated high-volume batch rollups using custom cron job schedulers.
-• Successfully executed zero-downtime database migration from MySQL to PostgreSQL.
+• Successfully executed database migration from MySQL to PostgreSQL with controlled rollout.
 • Configured and deployed cloud interaction endpoints utilizing AWS API Gateway.`,
 
     fota: () => `
 <strong style="color:var(--accent-cyan)">FOTA (Firmware Over-The-Air) Trigger Architecture:</strong>
 • Protocol: MQTT over TLS for bidirectional cloud-to-vehicle pipe.
-• Cache: Sub-millisecond Redis L2 cache for instant ECU state validation.
+• Cache: Low-latency Redis L2 cache for rapid ECU state validation.
 • Verification: SHA-256 binary checksum validation & automated rollback handling.`,
 
     som: () => `
@@ -62,16 +70,16 @@ const getCommands = () => {
     kafka: () => `
 <strong style="color:var(--accent-purple)">Kafka Event-Driven Architecture:</strong>
 • Topic partitioning designed for strict ordering and parallel scaling.
-• Zero-loss event persistence for telecom audit trails and billing reconciliation.
-• Sub-millisecond event dispatch across decoupled microservices.`,
+• Durable event persistence for telecom audit trails and billing reconciliation.
+• Low-latency event dispatch across decoupled microservices.`,
 
     experience: () => `
 <strong style="color:#fff">Total Career Experience: ${exp.totalYearsFormatted} (${exp.liveDurationString})</strong>
 1. <strong style="color:var(--accent-emerald)">6D Technologies</strong> (Mar 2025 – Present) | Software Specialist
    • Telecom SOM platform, Java, Spring Boot, Apache Kafka, Devin/Windsurf AI
-2. <strong style="color:var(--accent-amber)">Intelliswift Software / Bosch</strong> (Sep 2024 – Feb 2025 • 6 Mos) | Software Specialist
+2. <strong style="color:var(--accent-amber)">Intelliswift Software / Bosch</strong> (Sep 2024 – Feb 2025 • ${roles.bosch.compactString}) | Software Specialist
    • Smart Meter IoT REST APIs, MySQL to PostgreSQL Migration, AWS API Gateway
-3. <strong style="color:var(--accent-cyan)">Tata Elxsi</strong> (Jun 2021 – Aug 2024 • 3.2 Yrs) | Software Specialist
+3. <strong style="color:var(--accent-cyan)">Tata Elxsi</strong> (Jun 2021 – Aug 2024 • ${roles.tataElxsi.compactString}) | Software Specialist
    • Connected Vehicle Platform, FOTA Trigger APIs, MQTT, Redis, Apache Kafka`,
 
     skills: () => `
@@ -81,8 +89,8 @@ const getCommands = () => {
 <strong style="color:var(--accent-purple)">Domains & AI:</strong> Connected Vehicles IoT, Telecom SOM, Smart Grid, Devin AI, Windsurf IDE`,
 
     bench: () => `
-<span style="color:var(--accent-emerald);font-weight:bold">Executing Live Cluster Benchmark Simulation...</span>
-[Benchmark Result]
+<span style="color:var(--accent-emerald);font-weight:bold">Illustrative Event-Stream Benchmark Example (not live telemetry)...</span>
+[Illustrative Example Result — values are simulated]
 • Throughput: 14,840 msgs/sec
 • P99 Latency: 11.2ms
 • Redis L2 Cache Hit: 99.6%
@@ -108,7 +116,7 @@ export default function Terminal() {
   const exp = getTotalCareerExperience();
   const [output, setOutput] = useState([
     { type: 'system', html: `<span style="color:var(--accent-emerald);font-weight:bold">Siddesh Veerappa Chavadi — Engineering CLI Shell [v5.2.0 • ${exp.totalYearsFormatted}]</span>` },
-    { type: 'system', html: '<span style="color:var(--text-muted)">Domains: <span style="color:var(--accent-cyan)">🚗 Automotive IoT (3.2Y)</span> | <span style="color:var(--accent-emerald)">📡 Telecom SOM</span> | <span style="color:var(--accent-amber)">⚡ Smart Grid</span></span>' },
+    { type: 'system', html: `<span style="color:var(--text-muted)">Domains: <span style="color:var(--accent-cyan)">🚗 Automotive IoT (${TATA_ELXSI_YEARS_LABEL})</span> | <span style="color:var(--accent-emerald)">📡 Telecom SOM</span> | <span style="color:var(--accent-amber)">⚡ Smart Grid</span></span>` },
     { type: 'system', html: '<span style="color:var(--text-secondary)">Type <span style="color:var(--accent-cyan);font-weight:bold">help</span> or click any suggestion chip below:</span>' },
   ]);
   const [history, setHistory] = useState([]);
@@ -126,7 +134,8 @@ export default function Terminal() {
     setHistIdx(newHist.length);
 
     const cmd = raw.toLowerCase();
-    const promptLine = { type: 'prompt', html: `<span style="color:var(--accent-emerald)">visitor@siddesh-sys:~$</span> ${raw}` };
+    const escapedRaw = escapeHtml(raw);
+    const promptLine = { type: 'prompt', html: `<span style="color:var(--accent-emerald)">visitor@siddesh-sys:~$</span> ${escapedRaw}` };
 
     if (cmd === 'clear') {
       setOutput([]);
@@ -139,7 +148,7 @@ export default function Terminal() {
     if (result) {
       resultLine = { type: 'output', html: result() };
     } else {
-      resultLine = { type: 'error', html: `<span style="color:var(--accent-rose)">command not found: '${raw}'. Type <span style="color:var(--accent-cyan);font-weight:bold">help</span> for a list of valid commands.</span>` };
+      resultLine = { type: 'error', html: `<span style="color:var(--accent-rose)">command not found: '${escapedRaw}'. Type <span style="color:var(--accent-cyan);font-weight:bold">help</span> for a list of valid commands.</span>` };
     }
 
     setOutput(prev => [...prev, promptLine, resultLine]);
@@ -204,6 +213,7 @@ export default function Terminal() {
           <div
             ref={outputRef}
             onClick={() => inputRef.current?.focus()}
+            aria-live="polite"
             style={{
               padding: '1.25rem', fontFamily: 'var(--font-mono)', fontSize: '0.72rem',
               background: 'var(--bg-carbon-95)', minHeight: '260px', maxHeight: '380px',
@@ -243,6 +253,7 @@ export default function Terminal() {
               type="text"
               onKeyDown={handleKey}
               placeholder="Type a command (try 'iot', 'telecom', 'smartgrid', 'bench', 'help')..."
+              aria-label="Terminal command input"
               autoComplete="off"
               spellCheck="false"
               style={{

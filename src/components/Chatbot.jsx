@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { playClickSound, playSuccessSound } from '../utils/soundFx';
-import { getTotalCareerExperience } from '../utils/experienceCalculator';
+import { getTotalCareerExperience, getRoleDurations } from '../utils/experienceCalculator';
+import SafeMarkdown from './SafeMarkdown';
 
 const QUICK_PROMPTS = [
   '👋 Quick summary of Siddesh',
@@ -18,37 +19,37 @@ const KNOWLEDGE_BASE = [
     response: `**Siddesh Veerappa Chavadi** is a **Software Specialist** based in Bengaluru, India with **${getTotalCareerExperience().totalYearsFormatted} of enterprise experience** (${getTotalCareerExperience().liveDurationString}).
 
 He specializes in:
-• **Automotive Connected Vehicles IoT & FOTA** (Tata Elxsi — 3.2 Years)
+• **Automotive Connected Vehicles IoT & FOTA** (Tata Elxsi — ${getRoleDurations().tataElxsi.compactString})
 • **Telecom OSS/BSS Service Order Management (SOM)** (6D Technologies — Current)
 • **Smart Grid Cloud & Database Migration** (Intelliswift / Bosch)
 • **Core Stack:** Java, Spring Boot 3.x, Apache Kafka, MQTT, Redis L2 Cache, PostgreSQL, and AWS API Gateway.`
   },
   {
     keywords: ['tata', 'elxsi', 'automotive', 'vehicle', 'fota', 'car', 'ecu', 'connected'],
-    response: `🚗 **Tata Elxsi (Jun 2021 – Aug 2024 • 3.2 Years / 38 Months):**
+    response: `🚗 **Tata Elxsi (Jun 2021 – Aug 2024 • ${getRoleDurations().tataElxsi.calculatedDuration}):**
 Siddesh worked as a **Software Specialist** on the Connected Vehicle Platform IoT project:
 • Engineered **Firmware Over-The-Air (FOTA) trigger APIs** for vehicle ECUs.
 • Integrated **MQTT protocol** for real-time bidirectional cloud-to-vehicle telematics.
-• Designed a **Redis L2 caching layer** achieving sub-millisecond (< 1ms) vehicle state retrieval (99.6% hit ratio).
+• Designed a **Redis L2 caching layer** achieving low-latency vehicle state retrieval.
 • Built asynchronous, decoupled microservice event buses with **Apache Kafka**.`
   },
   {
     keywords: ['6d', 'sixd', 'telecom', 'som', 'oss', 'bss', 'current', 'present', 'service order'],
     response: `📡 **6D Technologies (Mar 2025 – Present • Current Role):**
 Siddesh is working on the **Telecom Service Order Management (SOM)** core platform:
-• Architecting and scaling high-throughput order lifecycle orchestration engines.
+• Architecting and scaling order lifecycle orchestration engines.
 • Developing microservices using **Java and Spring Boot 3.x**.
 • Implementing **Kafka-based event-driven architecture** for inter-service communication.
-• Designing high-volume REST APIs for order workflows.
+• Designing REST APIs for order workflows.
 • Leveraging **Devin AI and Windsurf IDE** to accelerate feature delivery and automated code reviews.`
   },
   {
     keywords: ['bosch', 'intelliswift', 'smart grid', 'smart meter', 'migration', 'mysql', 'postgres', 'postgresql', 'cron'],
-    response: `⚡ **Intelliswift Software / Bosch (Sep 2024 – Feb 2025 • 6 Months):**
+    response: `⚡ **Intelliswift Software / Bosch (Sep 2024 – Feb 2025 • ${getRoleDurations().bosch.calculatedDuration}):**
 Siddesh was deployed on the Smart Meter IoT platform:
 • Built RESTful APIs for smart energy meter cloud interaction.
 • Created automated **cron job schedulers** for periodic batch rollups.
-• Executed a zero-downtime database migration from **MySQL to PostgreSQL**.
+• Executed a database migration from **MySQL to PostgreSQL** with controlled rollout.
 • Configured cloud endpoints on **AWS API Gateway**.`
   },
   {
@@ -56,7 +57,7 @@ Siddesh was deployed on the Smart Meter IoT platform:
     response: `🛠️ **Siddesh's Core Technical Matrix:**
 • **Languages:** Java (Core & Advanced), SQL
 • **Frameworks:** Spring Boot 3.x, Spring Framework, RESTful Microservices
-• **Messaging & Caching:** Apache Kafka, MQTT Protocol, Redis L2 Distributed Cache (< 1ms)
+• **Messaging & Caching:** Apache Kafka, MQTT Protocol, Redis L2 Distributed Cache
 • **Databases:** PostgreSQL, MySQL, MongoDB, Apache Cassandra
 • **Cloud & DevOps:** AWS API Gateway, AWS Fundamentals, Linux OS, Git, Maven
 • **AI Tools:** Devin AI, Windsurf IDE`
@@ -81,13 +82,13 @@ Siddesh was deployed on the Smart Meter IoT platform:
     keywords: ['experience', 'years', 'total', 'duration', 'tenure'],
     response: `⏱️ **Experience Breakdown:**
 • **Total Career Experience:** **${getTotalCareerExperience().totalYearsFormatted}** (${getTotalCareerExperience().liveDurationString})
-• **Tata Elxsi:** 3.2 Years (Automotive IoT & FOTA)
-• **Intelliswift / Bosch:** 6 Months (Smart Grid IoT & DB Migration)
+• **Tata Elxsi:** ${getRoleDurations().tataElxsi.calculatedDuration} (Automotive IoT & FOTA)
+• **Intelliswift / Bosch:** ${getRoleDurations().bosch.calculatedDuration} (Smart Grid IoT & DB Migration)
 • **6D Technologies:** Mar 2025 – Present (Telecom SOM Core)`
   },
   {
     keywords: ['hi', 'hello', 'hey', 'greetings', 'namaste'],
-    response: `Hello! 👋 I am **Siddesh's AI Assistant**. 
+    response: `Hello! 👋 I am **Siddesh's Portfolio FAQ Assistant**. 
 
 I can answer any questions about his:
 1. **${getTotalCareerExperience().totalYearsFormatted} career as a Software Specialist**
@@ -105,7 +106,7 @@ export default function Chatbot() {
     {
       id: 1,
       sender: 'bot',
-      text: `Hello! 👋 I'm **Siddesh's AI Assistant**. Ask me anything about his **${getTotalCareerExperience().totalYearsFormatted} experience**, projects at **Tata Elxsi / 6D Tech / Bosch**, or tech stack!`,
+      text: `Hello! 👋 I'm **Siddesh's Portfolio FAQ Assistant**. Ask me anything about his **${getTotalCareerExperience().totalYearsFormatted} experience**, projects at **Tata Elxsi / 6D Tech / Bosch**, or tech stack!`,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -115,9 +116,17 @@ export default function Chatbot() {
   const inputRef = useRef(null);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 150);
-    }
+    if (!isOpen) return undefined;
+
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 150);
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', handleEscape);
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -125,6 +134,42 @@ export default function Chatbot() {
       chatBottomRef.current.scrollTop = chatBottomRef.current.scrollHeight;
     }
   }, [messages, isTyping]);
+
+  // Offline keyword fallback, used when the AI backend is unreachable
+  // (local development, missing API key, rate limit, or network failure).
+  const getKeywordResponse = (query) => {
+    const lowerQuery = query.toLowerCase();
+
+    for (const item of KNOWLEDGE_BASE) {
+      if (item.keywords.some((kw) => lowerQuery.includes(kw))) {
+        return item.response;
+      }
+    }
+
+    return `I'm not completely sure about that specific detail, but **Siddesh Veerappa Chavadi** is a **Software Specialist with ${getTotalCareerExperience().totalYearsFormatted} of experience** in Java, Spring Boot, Apache Kafka, Connected Vehicles IoT, Telecom SOM, and Smart Grid cloud platforms.
+
+Feel free to ask about his **work history**, **skills**, **projects**, or [email him directly](mailto:siddesh3664@gmail.com)!`;
+  };
+
+  const fetchAIResponse = async (query) => {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 10000);
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: query }),
+        signal: controller.signal,
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return typeof data?.reply === 'string' && data.reply.trim() ? data.reply : null;
+    } catch {
+      return null;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  };
 
   const handleSend = (textToSend) => {
     const query = (textToSend || inputVal).trim();
@@ -143,34 +188,28 @@ export default function Chatbot() {
     setInputVal('');
     setIsTyping(true);
 
-    setTimeout(() => {
-      const lowerQuery = query.toLowerCase();
-      let matchedResponse = null;
+    const startedAt = Date.now();
 
-      for (const item of KNOWLEDGE_BASE) {
-        if (item.keywords.some((kw) => lowerQuery.includes(kw))) {
-          matchedResponse = item.response;
-          break;
-        }
-      }
+    fetchAIResponse(query).then((aiReply) => {
+      const matchedResponse = aiReply || getKeywordResponse(query);
 
-      if (!matchedResponse) {
-        matchedResponse = `I'm not completely sure about that specific detail, but **Siddesh Veerappa Chavadi** is a **Software Specialist with ${getTotalCareerExperience().totalYearsFormatted} of experience** in Java, Spring Boot, Apache Kafka, Connected Vehicles IoT, Telecom SOM, and Smart Grid cloud platforms.
+      // Keep a short minimum typing delay so the exchange feels natural.
+      const elapsed = Date.now() - startedAt;
+      const remaining = Math.max(0, 400 - elapsed);
 
-Feel free to ask about his **work history**, **skills**, **projects**, or [email him directly](mailto:siddesh3664@gmail.com)!`;
-      }
+      setTimeout(() => {
+        const botMsg = {
+          id: Date.now() + 1,
+          sender: 'bot',
+          text: matchedResponse,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        };
 
-      const botMsg = {
-        id: Date.now() + 1,
-        sender: 'bot',
-        text: matchedResponse,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      };
-
-      setMessages((prev) => [...prev, botMsg]);
-      setIsTyping(false);
-      playSuccessSound();
-    }, 400);
+        setMessages((prev) => [...prev, botMsg]);
+        setIsTyping(false);
+        playSuccessSound();
+      }, remaining);
+    });
   };
 
   const handleKeyDown = (e) => {
@@ -201,7 +240,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
             playClickSound();
             setIsOpen(!isOpen);
           }}
-          aria-label="Open Siddesh AI Assistant"
+          aria-label="Open Portfolio FAQ Assistant"
           className="chatbot-trigger-btn"
         >
           <i className={`fa-solid ${isOpen ? 'fa-xmark' : 'fa-robot'}`} />
@@ -220,6 +259,8 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
             exit={{ opacity: 0, y: 15, scale: 0.95 }}
             transition={{ duration: 0.22 }}
             className="chatbot-window"
+            role="dialog"
+            aria-label="Portfolio FAQ assistant"
           >
             {/* Chat Header */}
             <div
@@ -251,7 +292,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
                 </div>
                 <div>
                   <div style={{ color: '#fff', fontSize: '0.8rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    Siddesh AI
+                    Portfolio Assistant
                     <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#10b981' }} />
                   </div>
                   <div style={{ fontSize: '0.6rem', color: 'var(--accent-emerald)', fontFamily: 'var(--font-mono)' }}>
@@ -264,6 +305,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
                 <button
                   onClick={clearChat}
                   title="Clear Chat History"
+                  aria-label="Clear chat history"
                   style={{
                     background: 'transparent',
                     border: 'none',
@@ -281,6 +323,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
                     setIsOpen(false);
                   }}
                   title="Close Assistant"
+                  aria-label="Close portfolio assistant"
                   style={{
                     background: 'transparent',
                     border: 'none',
@@ -298,6 +341,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
             {/* Messages Body */}
             <div
               ref={chatBottomRef}
+              aria-live="polite"
               style={{
                 flex: 1,
                 overflowY: 'auto',
@@ -332,14 +376,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
                       wordBreak: 'break-word',
                     }}
                   >
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: m.text
-                          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                          .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:underline;">$1</a>')
-                          .replace(/\n/g, '<br/>'),
-                      }}
-                    />
+                    <SafeMarkdown text={m.text} />
                   </div>
                   <span style={{ fontSize: '0.55rem', color: 'var(--text-dim)', marginTop: '2px', fontFamily: 'var(--font-mono)' }}>
                     {m.time}
@@ -417,6 +454,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
                 onChange={(e) => setInputVal(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Ask about Siddesh's IoT, SOM, Kafka..."
+                aria-label="Ask the portfolio FAQ assistant"
                 style={{
                   flex: 1,
                   background: 'var(--surface-card)',
@@ -430,6 +468,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
                 }}
               />
               <button
+                aria-label="Send message"
                 onClick={() => handleSend()}
                 disabled={!inputVal.trim()}
                 style={{

@@ -1,18 +1,19 @@
 import { useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import useInView from '../hooks/useInView';
+import { TATA_ELXSI_YEARS_LABEL } from '../utils/experienceCalculator';
 
 const SIM_LABS = {
   iot: {
     id: 'iot',
     name: 'Connected Vehicle FOTA & MQTT Lab',
-    domain: 'Automotive IoT (Tata Elxsi - 3.2 Yrs)',
+    domain: `Automotive IoT (Tata Elxsi - ${TATA_ELXSI_YEARS_LABEL})`,
     badge: 'AUTOMOTIVE IOT CLOUD',
     badgeColor: 'var(--accent-cyan)',
-    desc: 'Simulate real-time vehicle telemetry ingestion via MQTT, sub-millisecond Redis state caching, and remote Firmware Over-The-Air (FOTA) trigger orchestration.',
+    desc: 'Illustrative simulation of vehicle telemetry ingestion via MQTT, Redis state caching, and remote Firmware Over-The-Air (FOTA) trigger orchestration.',
     steps: [
       { id: 1, label: '01. MQTT INGEST', name: 'Vehicle Telemetry Pipe' },
-      { id: 2, label: '02. REDIS CACHE', name: 'Sub-ms State Sync' },
+      { id: 2, label: '02. REDIS CACHE', name: 'Low-Latency State Sync' },
       { id: 3, label: '03. FOTA TRIGGER', name: 'Firmware Update API' },
       { id: 4, label: '04. KAFKA DISPATCH', name: 'ECU Event Topic' },
       { id: 5, label: '05. VEHICLE ACK', name: 'Firmware Verified' },
@@ -57,19 +58,19 @@ const SIM_LABS = {
       { id: 2, label: '02. CRON SINK', name: 'Scheduled Batch Engine' },
       { id: 3, label: '03. SCHEMA MAP', name: 'MySQL ➔ Postgres Transform' },
       { id: 4, label: '04. DB PERSIST', name: 'PostgreSQL Optimized Sink' },
-      { id: 5, label: '05. AUDIT COMMIT', name: 'Zero-Downtime Verified' },
+      { id: 5, label: '05. AUDIT COMMIT', name: 'Controlled Rollout Verified' },
     ],
     presets: [
       { id: 'SMART_METER_HOURLY', name: 'Grid Substation Hourly Consumption Batch (50,000 Meters)', target: 'GRID-ZONE-BENGALURU-EAST' },
       { id: 'DYNAMIC_TARIFF_SYNC', name: 'Peak Load Dynamic Tariff Rate Distribution', target: 'BOSCH-SMART-GRID-SYS' },
-      { id: 'DB_SCHEMA_MIGRATE', name: 'Live Schema & Index Migration (MySQL ➔ PostgreSQL)', target: 'MIGRATION-BATCH-108' },
+      { id: 'DB_SCHEMA_MIGRATE', name: 'Simulated Schema & Index Migration (MySQL ➔ PostgreSQL)', target: 'MIGRATION-BATCH-108' },
     ],
     topic: 'smartgrid.meter.ingestion.v3',
   },
 };
 
 export default function Simulator() {
-  const [ref, inView] = useInView({ threshold: 0.05 });
+  const [ref] = useInView({ threshold: 0.05 });
   const [activeLabKey, setActiveLabKey] = useState('iot');
   const [selectedPreset, setSelectedPreset] = useState(SIM_LABS.iot.presets[0].id);
   const [isRunning, setIsRunning] = useState(false);
@@ -135,15 +136,15 @@ export default function Simulator() {
     if (activeLabKey === 'iot') {
       // Step 1: MQTT Ingest
       setActiveStep(1);
-      addLog(`[MQTT Broker] Received real-time vehicle packet on topic '/vehicle/telemetry/${presetObj.target}'`, 'mqtt');
+      addLog(`[MQTT Broker] Received simulated vehicle packet on topic '/vehicle/telemetry/${presetObj.target}'`, 'mqtt');
       addLog(`[Payload Ingestion] Speed: 84 km/h | Battery: 91.4% | ECU State: NOMINAL | TxnId: ${txnId}`, 'info');
       setPayload(JSON.stringify({ txnId, traceId, domain: 'CONNECTED_VEHICLE_IOT', target: presetObj.target, telemetry: { speedKmh: 84.2, batteryPct: 91.4, tempC: 28.5, bmsState: 'OPTIMAL' }, timestamp: new Date().toISOString() }, null, 2));
 
       // Step 2: Redis State Sync
       setTimeout(() => {
         setCompletedSteps(p => [...p, 1]); setActiveStep(2);
-        addLog(`[Redis L2 Cache] Cached vehicle live telemetry state in Redis cluster (Key: 'vehicle:${presetObj.target}:live', TTL: 60s, Latency: 0.8ms)`, 'redis');
-        setPayload(JSON.stringify({ txnId, state: 'CACHED_IN_REDIS', cacheKey: `vehicle:${presetObj.target}:live`, readLatencyMs: 0.8, cacheHitRatio: '99.6%' }, null, 2));
+        addLog(`[Redis L2 Cache] Cached simulated vehicle telemetry state in Redis cluster (Key: 'vehicle:${presetObj.target}:live', TTL: 60s, simulated low-latency write)`, 'redis');
+        setPayload(JSON.stringify({ txnId, state: 'CACHED_IN_REDIS', cacheKey: `vehicle:${presetObj.target}:live`, cacheMode: 'simulated_low_latency', cacheHitRatio: 'simulated' }, null, 2));
       }, 700);
 
       // Step 3: FOTA Trigger
@@ -236,18 +237,18 @@ export default function Simulator() {
 
       setTimeout(() => {
         setCompletedSteps(p => [...p, 3]); setActiveStep(4);
-        addLog(`[PostgreSQL Cluster] Bulk inserted 50,000 meter metrics with zero query contention.`, 'db');
+        addLog(`[PostgreSQL Cluster] Bulk inserted the simulated meter metrics batch without simulated query contention.`, 'db');
         addLog(`[Cassandra Audit] Replicated immutable consumption audit trail.`, 'db');
         setPayload(JSON.stringify({ txnId, state: 'DB_PERSISTED', writeLatencyMs: 24.6, database: 'PostgreSQL', auditDatabase: 'Apache Cassandra' }, null, 2));
       }, 2300);
 
       setTimeout(() => {
         setCompletedSteps(p => [...p, 4]); setActiveStep(5);
-        addLog(`[Migration & Sync Engine] Batch ${txnId} committed with ZERO downtime!`, 'success');
+        addLog(`[Migration & Sync Engine] Batch ${txnId} committed through the controlled-rollout migration path!`, 'success');
         addLog(`[Intelliswift / Bosch Smart Grid Platform] Data pipeline cycle completed successfully!`, 'success');
         setStatusText('GRID BATCH COMMITTED (OK)');
         setStatusColor('var(--accent-emerald)');
-        setPayload(JSON.stringify({ txnId, finalState: 'MIGRATION_COMMITTED', zeroDowntime: true, executionTimeMs: 188, platform: 'Intelliswift / Bosch Smart Meter IoT' }, null, 2));
+        setPayload(JSON.stringify({ txnId, finalState: 'MIGRATION_COMMITTED', controlledRollout: true, executionTimeMs: 188, platform: 'Intelliswift / Bosch Smart Meter IoT' }, null, 2));
         setTimeout(() => { setCompletedSteps(p => [...p, 5]); setIsRunning(false); }, 300);
       }, 3100);
     }
@@ -271,7 +272,7 @@ export default function Simulator() {
               03. Interactive Distributed Systems Simulation Lab
             </span>
             <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#fff', marginTop: '6px' }}>
-              Multi-Domain Real-Time Simulator
+              Multi-Domain Interactive Simulator
             </h2>
           </div>
           <span style={{
@@ -285,7 +286,7 @@ export default function Simulator() {
         </div>
 
         <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', maxWidth: '780px', marginBottom: '1.75rem', lineHeight: 1.7 }}>
-          Choose any of the 3 major engineering domains below to run a live simulation. Observe real-time state machine choreography, Kafka/MQTT event streams, Redis caching, and JSON payloads.
+          Choose any of the 3 major engineering domains below to run an illustrative simulation. Transaction IDs, timings, volumes, and payloads are generated locally for demonstration and are not production measurements.
         </p>
 
         {/* 3-Domain Selector Tabs */}
@@ -293,6 +294,7 @@ export default function Simulator() {
           <button
             onClick={() => handleTabChange('iot')}
             className={`sim-tab-btn ${activeLabKey === 'iot' ? 'active' : ''}`}
+            aria-pressed={activeLabKey === 'iot'}
             style={activeLabKey === 'iot' ? { borderColor: 'var(--accent-cyan)', background: 'rgba(6, 182, 212, 0.12)' } : {}}
           >
             <i className="fa-solid fa-car-side" style={{ color: 'var(--accent-cyan)', fontSize: '1rem' }} />
@@ -305,6 +307,7 @@ export default function Simulator() {
           <button
             onClick={() => handleTabChange('telecom')}
             className={`sim-tab-btn ${activeLabKey === 'telecom' ? 'active' : ''}`}
+            aria-pressed={activeLabKey === 'telecom'}
             style={activeLabKey === 'telecom' ? { borderColor: 'var(--accent-emerald)', background: 'rgba(16, 185, 129, 0.12)' } : {}}
           >
             <i className="fa-solid fa-tower-cell" style={{ color: 'var(--accent-emerald)', fontSize: '1rem' }} />
@@ -317,6 +320,7 @@ export default function Simulator() {
           <button
             onClick={() => handleTabChange('smartgrid')}
             className={`sim-tab-btn ${activeLabKey === 'smartgrid' ? 'active' : ''}`}
+            aria-pressed={activeLabKey === 'smartgrid'}
             style={activeLabKey === 'smartgrid' ? { borderColor: 'var(--accent-amber)', background: 'rgba(245, 158, 11, 0.12)' } : {}}
           >
             <i className="fa-solid fa-gauge-high" style={{ color: 'var(--accent-amber)', fontSize: '1rem' }} />
@@ -339,15 +343,16 @@ export default function Simulator() {
           {/* Controls Bar */}
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', paddingBottom: '1.25rem', borderBottom: '1px solid var(--border-subtle)' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
-              <label style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Select Test Scenario:</label>
+              <label htmlFor="simulation-scenario" style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 600 }}>Select Test Scenario:</label>
               <select
+                id="simulation-scenario"
                 value={selectedPreset}
                 onChange={(e) => setSelectedPreset(e.target.value)}
                 disabled={isRunning}
                 style={{
                   background: 'var(--surface-dark)', border: '1px solid var(--border-dim)', color: '#fff',
                   fontSize: '0.75rem', fontFamily: 'var(--font-mono)', borderRadius: '8px', padding: '8px 14px',
-                  cursor: isRunning ? 'not-allowed' : 'pointer', outline: 'none',
+                  cursor: isRunning ? 'not-allowed' : 'pointer', outline: 'none', maxWidth: '100%', minWidth: 0,
                 }}
               >
                 {currentLab.presets.map((p) => (
@@ -367,7 +372,7 @@ export default function Simulator() {
                 }}
               >
                 <i className="fa-solid fa-bolt" style={{ fontSize: '0.65rem' }} />
-                <span>EXECUTE LIVE SIMULATION</span>
+                <span>RUN SIMULATION</span>
               </button>
             </div>
 
@@ -383,7 +388,7 @@ export default function Simulator() {
           {/* 5-Step Visual State Machine Flow */}
           <div style={{ marginTop: '1.25rem' }}>
             <div style={{ fontSize: '0.68rem', fontFamily: 'var(--font-mono)', color: 'var(--text-dim)', textTransform: 'uppercase', marginBottom: '8px', fontWeight: 600 }}>
-              Live State Machine Pipeline:
+              Simulated State Machine Pipeline:
             </div>
             <div className="state-grid">
               {currentLab.steps.map((s) => (
@@ -396,22 +401,22 @@ export default function Simulator() {
             </div>
           </div>
 
-          {/* Real-Time Logs & JSON Payload Stream */}
+          {/* Simulated Logs & JSON Payload Stream */}
           <div className="sim-output" style={{ marginTop: '1.25rem' }}>
             
-            {/* Live Terminal Log Stream */}
+            {/* Simulated Terminal Log Stream */}
             <div style={{ background: 'var(--surface-dark)', padding: '1.25rem', borderRadius: '14px', border: '1px solid var(--border-dim)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '8px', borderBottom: '1px solid var(--border-subtle)', fontSize: '0.68rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: '10px' }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#fff' }}>
                   <i className="fa-solid fa-list-check" style={{ color: currentLab.badgeColor }} />
-                  <span>Real-Time Stream Log</span>
+                  <span>Simulated Stream Log</span>
                 </span>
                 <span style={{ fontSize: '0.62rem', color: currentLab.badgeColor }}>● {currentLab.topic}</span>
               </div>
               <div ref={logRef} style={{ height: '190px', overflowY: 'auto', fontSize: '0.68rem', fontFamily: 'var(--font-mono)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {logs.length === 0 && (
                   <div style={{ color: 'var(--text-muted)' }}>
-                    // System standing by for {currentLab.name}. Click 'EXECUTE LIVE SIMULATION' above.
+                    {'// System standing by for '}{currentLab.name}{". Click 'RUN SIMULATION' above."}
                   </div>
                 )}
                 {logs.map((l, i) => (
@@ -447,7 +452,8 @@ export default function Simulator() {
 
       <style>{`
         .state-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .sim-output { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        .sim-output { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+        .sim-output > * { min-width: 0; }
         @media (min-width: 640px) {
           .state-grid { grid-template-columns: repeat(5, 1fr); }
         }

@@ -10,11 +10,12 @@ export default function BackgroundCanvas() {
     if (!ctx) return;
 
     let animationFrameId;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
     // Dynamic particle constellation system
-    const particleCount = Math.min(Math.floor((width * height) / 14000), 85);
+    const particleCount = Math.min(Math.floor((width * height) / 18000), 65);
     const particles = [];
     const colors = [
       'rgba(16, 185, 129, ',  // Emerald
@@ -49,8 +50,10 @@ export default function BackgroundCanvas() {
       mouse.y = -1000;
     };
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    if (!reducedMotion) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+      window.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    }
 
     const handleResize = () => {
       width = canvas.width = window.innerWidth;
@@ -65,10 +68,7 @@ export default function BackgroundCanvas() {
       { x: width * 0.5, y: height * 0.75, r: 380, color: 'rgba(168, 85, 247, 0.035)', vx: 0.12, vy: -0.12 },
     ];
 
-    let tick = 0;
-
     const render = () => {
-      tick += 0.01;
       ctx.clearRect(0, 0, width, height);
 
       // 1. Draw drifting glowing aurora orbs
@@ -117,10 +117,7 @@ export default function BackgroundCanvas() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = `${p.baseColor}${Math.max(0.1, currentAlpha)})`;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = `${p.baseColor}0.8)`;
         ctx.fill();
-        ctx.shadowBlur = 0;
 
         // Draw connections
         for (let j = i + 1; j < particles.length; j++) {
@@ -138,7 +135,9 @@ export default function BackgroundCanvas() {
         }
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!reducedMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      }
     };
 
     render();
@@ -153,6 +152,7 @@ export default function BackgroundCanvas() {
 
   return (
     <div
+      aria-hidden="true"
       style={{
         position: 'fixed',
         inset: 0,

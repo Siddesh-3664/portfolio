@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import useInView from '../hooks/useInView';
+import PropTypes from 'prop-types';
 
 const CHANNELS = [
   {
@@ -98,7 +99,7 @@ export default function Contact({ onShowToast }) {
             </div>
 
             <h2 style={{ fontSize: '2rem', fontWeight: 800, color: '#fff', lineHeight: 1.15 }}>
-              Let's Discuss Architecture & Distributed Systems.
+              Let&apos;s Discuss Architecture &amp; Distributed Systems.
             </h2>
 
             <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.7, maxWidth: '520px' }}>
@@ -165,3 +166,6 @@ export default function Contact({ onShowToast }) {
     </section>
   );
 }
+Contact.propTypes = {
+  onShowToast: PropTypes.func.isRequired,
+};

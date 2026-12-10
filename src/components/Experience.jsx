@@ -4,7 +4,7 @@ import useInView from '../hooks/useInView';
 import { getRoleDurations, calculateExperience, SIXD_TECH_START } from '../utils/experienceCalculator';
 
 export default function Experience() {
-  const [ref, inView] = useInView({ threshold: 0.05 });
+  const [ref] = useInView({ threshold: 0.05 });
   const [filter, setFilter] = useState('all');
 
   const currentRole = calculateExperience(SIXD_TECH_START);
@@ -26,10 +26,10 @@ export default function Experience() {
       duration: `${currentRole.detailedString} (Live)`,
       bullets: [
         ['Architecting and scaling the', 'Telecom Service Order Management (SOM) platform', 'responsible for end-to-end telecom service lifecycle management.'],
-        ['Developing microservices using', 'Java and Spring Boot', 'for high-throughput order orchestration and automated provisioning fulfillment.'],
+        ['Developing microservices using', 'Java and Spring Boot', 'for distributed order orchestration and automated provisioning fulfillment.'],
         ['Implementing', 'Kafka-based event-driven architecture', 'for asynchronous, decoupled communication between telecom service domains.'],
         ['Designing and integrating', 'REST APIs', 'for telecom order processing workflows and Northbound/Southbound integrations.'],
-        ['Working with', 'Apache Kafka, Spring Framework, and distributed systems', 'to reliably handle massive concurrent telecom orders.'],
+        ['Working with', 'Apache Kafka, Spring Framework, and distributed systems', 'to reliably handle concurrent telecom order workflows.'],
         ['Leveraging modern AI-assisted engineering tools including', 'Devin and Windsurf IDE', 'to accelerate feature development and streamline code reviews.'],
       ],
       tags: ['Java', 'Spring Boot 3.x', 'Apache Kafka', 'Telecom SOM', 'OSS/BSS', 'REST APIs', 'Devin AI', 'Windsurf IDE'],
@@ -46,11 +46,11 @@ export default function Experience() {
       roleType: 'Client Deployment: Bosch Engineering',
       project: 'Smart Meter IoT Cloud Platform',
       date: 'Sep 2024 – Feb 2025',
-      duration: '6 Months',
+      duration: durations.bosch.calculatedDuration,
       bullets: [
         ['Developed and maintained high-reliability', 'RESTful APIs', 'to enable seamless bidirectional interaction between the smart meter IoT cloud platform and external utility systems.'],
         ['Implemented automated', 'cron job schedulers', 'to orchestrate periodic tasks, batch data aggregations, and optimize overall platform throughput.'],
-        ['Executed the mission-critical database migration from', 'MySQL to PostgreSQL', 'ensuring zero downtime, schema consistency, and query optimization.'],
+        ['Executed the mission-critical database migration from', 'MySQL to PostgreSQL', 'ensuring schema consistency, controlled rollout, and query optimization.'],
         ['Acquired in-depth working knowledge of', 'AWS Cloud infrastructure', ', including AWS API Gateway configurations and deployment pipelines.'],
       ],
       tags: ['Java', 'RESTful APIs', 'MySQL ➔ PostgreSQL', 'Cron Schedulers', 'AWS API Gateway', 'Smart Grid IoT'],
@@ -63,17 +63,17 @@ export default function Experience() {
       borderColor: 'rgba(6,182,212,0.4)',
       title: 'Software Specialist',
       company: 'Tata Elxsi',
-      roleType: 'Core Engineering (3.2 Years)',
+      roleType: 'Core Engineering',
       project: 'Connected Vehicle Platform IoT Project',
       date: 'Jun 2021 – Aug 2024',
-      duration: '3.2 Years (38 Mos)',
+      duration: durations.tataElxsi.calculatedDuration,
       bullets: [
         ['Developed the', 'Firmware Over-The-Air (FOTA) trigger API', 'and engineered robust Northbound/Southbound microservice communication layers for vehicle cloud infrastructure.'],
-        ['Integrated the', 'MQTT protocol for real-time, bidirectional telemetry communication', 'between cloud platforms and thousands of connected vehicle ECUs.'],
+        ['Integrated the', 'MQTT protocol for real-time, bidirectional telemetry communication', 'between cloud platforms and connected vehicle ECUs.'],
         ['Created high-performance', 'RESTful APIs', 'for seamless interaction between vehicle cloud services and external systems.'],
         ['Implemented automated', 'cron job schedulers', 'for background maintenance tasks, vehicle health monitoring, and system optimization.'],
         ['Leveraged', 'Apache Kafka messaging', 'for asynchronous, fault-tolerant event-driven communication across connected vehicle microservices.'],
-        ['Utilized', 'Redis for distributed L2 caching', 'to achieve sub-millisecond vehicle state retrieval and optimize overall database load.'],
+        ['Utilized', 'Redis for distributed L2 caching', 'to support low-latency vehicle state retrieval and reduce database load.'],
       ],
       tags: ['Java', 'FOTA Trigger APIs', 'MQTT Protocol', 'Apache Kafka', 'Redis L2 Cache', 'Northbound / Southbound', 'Connected Vehicles'],
     },
@@ -99,10 +99,10 @@ export default function Experience() {
 
           {/* Domain Filter Switcher */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-            <button onClick={() => setFilter('all')} className={`domain-tab ${filter === 'all' ? 'active' : ''}`}>All Roles</button>
-            <button onClick={() => setFilter('iot')} className={`domain-tab ${filter === 'iot' ? 'active' : ''}`}>🚗 Automotive IoT</button>
-            <button onClick={() => setFilter('telecom')} className={`domain-tab ${filter === 'telecom' ? 'active' : ''}`}>📡 Telecom SOM</button>
-            <button onClick={() => setFilter('smartgrid')} className={`domain-tab ${filter === 'smartgrid' ? 'active' : ''}`}>⚡ Smart Grid</button>
+            <button onClick={() => setFilter('all')} className={`domain-tab ${filter === 'all' ? 'active' : ''}`} aria-pressed={filter === 'all'}>All Roles</button>
+            <button onClick={() => setFilter('iot')} className={`domain-tab ${filter === 'iot' ? 'active' : ''}`} aria-pressed={filter === 'iot'}>🚗 Automotive IoT</button>
+            <button onClick={() => setFilter('telecom')} className={`domain-tab ${filter === 'telecom' ? 'active' : ''}`} aria-pressed={filter === 'telecom'}>📡 Telecom SOM</button>
+            <button onClick={() => setFilter('smartgrid')} className={`domain-tab ${filter === 'smartgrid' ? 'active' : ''}`} aria-pressed={filter === 'smartgrid'}>⚡ Smart Grid</button>
           </div>
         </div>
 
