@@ -269,7 +269,7 @@ export default function Simulator() {
           <div>
             <span className="section-label">
               <i className="fa-solid fa-flask text-emerald" />
-              03. Interactive Distributed Systems Simulation Lab
+              04. Interactive Distributed Systems Simulation Lab
             </span>
             <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#fff', marginTop: '6px' }}>
               Multi-Domain Interactive Simulator

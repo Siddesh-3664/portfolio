@@ -6,6 +6,7 @@ import MarqueeTicker from './components/MarqueeTicker';
 import Milestones from './components/Milestones';
 import About from './components/About';
 import Experience from './components/Experience';
+import CaseStudies from './components/CaseStudies';
 import Simulator from './components/Simulator';
 import ArchitectureGraph from './components/ArchitectureGraph';
 import Systems from './components/Systems';
@@ -24,6 +25,7 @@ const SECTION_IDS = [
   'hero',
   'about',
   'experience',
+  'case-studies',
   'simulators',
   'architecture-hub',
   'systems',
@@ -110,6 +112,7 @@ export default function App() {
         <Milestones />
         <About />
         <Experience />
+        <CaseStudies />
         <Simulator />
         <ArchitectureGraph />
         <Systems />

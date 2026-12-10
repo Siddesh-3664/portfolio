@@ -14,7 +14,7 @@ export default function Education() {
     <section id="education" className="section" style={{ borderTop: '1px solid var(--border-subtle)' }}>
       <div className="container" ref={ref}>
         <div className="section-header">
-          <span className="section-label">07. Academic Credentials</span>
+          <span className="section-label">08. Academic Credentials</span>
           <div className="section-line" />
         </div>
 

@@ -187,7 +187,7 @@ export default function Terminal() {
         <div className="section-header">
           <span className="section-label">
             <i className="fa-solid fa-terminal" />
-            06. Interactive Multi-Domain CLI Shell
+            07. Interactive Multi-Domain CLI Shell
           </span>
           <div className="section-line" />
         </div>

@@ -127,7 +127,7 @@ export default function Skills() {
           <div>
             <span className="section-label">
               <i className="fa-solid fa-code" />
-              05. Comprehensive Technical Skills Matrix
+              06. Comprehensive Technical Skills Matrix
             </span>
             <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#fff', marginTop: '4px' }}>
               Technologies, Protocols & Domain Stack

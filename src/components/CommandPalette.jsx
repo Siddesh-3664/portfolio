@@ -15,6 +15,7 @@ export default function CommandPalette({ isOpen, onClose }) {
   const NAV_ITEMS = [
     { href: '#about', label: 'About & 3 Domain Pillars', tag: 'OVERVIEW', icon: 'fa-solid fa-layer-group', color: 'var(--accent-emerald)' },
     { href: '#experience', label: 'Work Experience (6D Tech, Bosch, Tata Elxsi)', tag: exp.totalYearsFormatted, icon: 'fa-solid fa-briefcase', color: 'var(--accent-cyan)' },
+    { href: '#case-studies', label: 'Case Studies: Problem, Approach, Outcome', tag: 'DEEP DIVES', icon: 'fa-solid fa-diagram-project', color: 'var(--accent-cyan)' },
     { href: '#simulators', label: 'Interactive Multi-Domain Simulation Lab', tag: 'SIMULATION LAB', icon: 'fa-solid fa-flask', color: 'var(--accent-amber)' },
     { href: '#architecture-hub', label: 'Architecture Topology & Code Blueprint', tag: 'CODE HUBS', icon: 'fa-solid fa-diagram-project', color: 'var(--accent-purple)' },
     { href: '#systems', label: 'Enterprise Systems Architecture & Pipelines', tag: 'SYSTEMS', icon: 'fa-solid fa-network-wired', color: 'var(--accent-cyan)' },

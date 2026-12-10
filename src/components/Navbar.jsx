@@ -8,6 +8,7 @@ import ThemeSwitcher from './ThemeSwitcher';
 const NAV_ITEMS = [
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
+  { href: '#case-studies', label: 'Case Studies' },
   { href: '#simulators', label: 'Simulation Lab' },
   { href: '#architecture-hub', label: 'Architecture' },
   { href: '#skills', label: 'Skills' },

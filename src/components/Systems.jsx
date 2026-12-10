@@ -80,7 +80,7 @@ export default function Systems() {
           <div>
             <span className="section-label">
               <i className="fa-solid fa-network-wired" />
-              04. Enterprise Systems Architecture & Deep Dives
+              05. Enterprise Systems Architecture & Deep Dives
             </span>
             <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#fff', marginTop: '6px' }}>
               Core Systems & Architectural Blueprints
