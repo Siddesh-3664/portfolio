@@ -831,9 +831,9 @@ button {
 .robot-mascot .rb-arm-r { animation: rbSwingR 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 8%; }
 .robot-mascot.robot-waving .rb-arm-r { animation: rbWave 0.7s ease-in-out 4; }
 
-.rb-head { fill: #16324a; stroke: var(--accent-cyan); stroke-width: 1.6; }
-.rb-torso { fill: #122a3f; stroke: var(--accent-cyan); stroke-width: 1.4; }
-.rb-ear, .rb-foot { fill: #0e2233; stroke: var(--accent-cyan); stroke-width: 1.1; }
+.rb-head { fill: url(#rbHeadGrad); stroke: var(--accent-cyan); stroke-width: 1.6; }
+.rb-torso { fill: url(#rbTorsoGrad); stroke: var(--accent-purple); stroke-width: 1.4; }
+.rb-ear, .rb-foot { fill: #2d2352; stroke: var(--accent-purple); stroke-width: 1.1; }
 .rb-arm { fill: #142c42; stroke: var(--accent-cyan); stroke-width: 1.1; }
 .rb-visor { fill: #050d16; stroke: rgba(6,182,212,0.45); stroke-width: 1; }
 .rb-eye { fill: var(--accent-emerald); filter: drop-shadow(0 0 2.5px var(--accent-emerald)); animation: rbBlink 4.2s linear infinite; transform-box: fill-box; transform-origin: center; }
@@ -841,7 +841,7 @@ button {
 .rb-mouth { stroke: rgba(6,182,212,0.9); stroke-width: 1.6; fill: none; stroke-linecap: round; }
 .rb-core { fill: rgba(6,182,212,0.25); stroke: var(--accent-cyan); stroke-width: 1.2; animation: rbCorePulse 2.2s ease-in-out infinite; }
 .rb-antenna { stroke: var(--accent-cyan); stroke-width: 1.6; }
-.rb-antenna-light { fill: var(--accent-emerald); animation: antennaPulse 1.6s ease-in-out infinite; }
+.rb-antenna-light { fill: var(--accent-amber); animation: antennaPulse 1.6s ease-in-out infinite; }
 .rb-shadow { fill: rgba(6,182,212,0.18); }
 
 @keyframes rbDance {
@@ -881,11 +881,13 @@ button {
   20%, 60% { transform: scaleX(0.82); opacity: 0.6; }
 }
 @keyframes rbCorePulse {
-  0%, 100% { fill: rgba(6,182,212,0.25); }
-  50% { fill: rgba(16,185,129,0.45); }
+  0%, 100% { fill: rgba(6,182,212,0.5); }
+  25% { fill: rgba(16,185,129,0.55); }
+  50% { fill: rgba(168,85,247,0.55); }
+  75% { fill: rgba(245,158,11,0.5); }
 }
 @keyframes antennaPulse {
-  0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px var(--accent-emerald)); }
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px var(--accent-amber)); }
   50% { opacity: 0.35; filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {

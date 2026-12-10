@@ -110,6 +110,17 @@ function RobotAvatar({ thinking = false, waving = false, mini = false }) {
   ].filter(Boolean).join(' ');
   return (
     <svg className={cls} viewBox="0 0 64 74" width={mini ? 26 : 54} height={mini ? 30 : 62} aria-hidden="true">
+      <defs>
+        <linearGradient id="rbHeadGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#1b4a6b" />
+          <stop offset="55%" stopColor="#1c3a5e" />
+          <stop offset="100%" stopColor="#2d2a5e" />
+        </linearGradient>
+        <linearGradient id="rbTorsoGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#14395a" />
+          <stop offset="100%" stopColor="#3b2a63" />
+        </linearGradient>
+      </defs>
       <ellipse className="rb-shadow" cx="32" cy="70" rx="13" ry="3" />
       <g className="rb-body">
         <line className="rb-antenna" x1="32" y1="5" x2="32" y2="13" />
@@ -146,7 +157,7 @@ export default function Chatbot() {
     {
       id: 1,
       sender: 'bot',
-      text: `👋 **Beep boop — hello!** I'm Siddesh's robot assistant, powered by AI. Ask me *anything* about his **${getTotalCareerExperience().totalYearsFormatted} experience**, projects at **Tata Elxsi / 6D Tech / Bosch**, his tech stack — or even concepts like **Kafka, MQTT, or telecom SOM**!`,
+      text: `👋 **Beep boop — hello!** I'm **SID-E**, Siddesh's robot companion, powered by AI. Ask me *anything* about his **${getTotalCareerExperience().totalYearsFormatted} experience**, projects at **Tata Elxsi / 6D Tech / Bosch**, his tech stack — or even concepts like **Kafka, MQTT, or telecom SOM**!`,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     },
   ]);
@@ -276,7 +287,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
       {
         id: Date.now(),
         sender: 'bot',
-        text: `Chat buffer cleared! How can I assist you regarding Siddesh's engineering background?`,
+        text: `SID-E memory wiped clean! ⚡ What would you like to know about Siddesh's engineering background?`,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       },
     ]);
@@ -291,7 +302,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
             playClickSound();
             setIsOpen(!isOpen);
           }}
-          aria-label="Open Portfolio FAQ Assistant"
+          aria-label="Open SID-E, the portfolio assistant"
           className="chatbot-trigger-btn"
         >
           <RobotAvatar thinking={isTyping} waving={isWaving} />
@@ -311,7 +322,7 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
             transition={{ duration: 0.22 }}
             className="chatbot-window"
             role="dialog"
-            aria-label="Portfolio FAQ assistant"
+            aria-label="SID-E portfolio assistant"
           >
             {/* Chat Header */}
             <div
@@ -342,11 +353,11 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
                 </div>
                 <div>
                   <div style={{ color: '#fff', fontSize: '0.8rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    Portfolio Assistant
+                    SID-E
                     <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: '#10b981' }} />
                   </div>
                   <div style={{ fontSize: '0.6rem', color: 'var(--accent-emerald)', fontFamily: 'var(--font-mono)' }}>
-                    Software Specialist Assistant
+                    Siddesh's Interactive Digital Entity
                   </div>
                 </div>
               </div>
