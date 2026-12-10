@@ -818,122 +818,76 @@ button {
 }
 
 /* ---- Robot mascot ---- */
-.robot-avatar {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transform-origin: 50% 90%;
+.robot-mascot { overflow: visible; display: block; }
+.robot-mascot .rb-body {
+  transform-origin: 32px 66px;
+  transform-box: view-box;
 }
-.robot-avatar.robot-dancing {
-  animation: robotDance 2.4s ease-in-out infinite;
-}
-.robot-avatar.robot-thinking {
-  animation: robotThink 0.9s ease-in-out infinite;
-}
-.robot-avatar.robot-waving .robot-arm {
-  display: block;
-  animation: robotWave 0.9s ease-in-out 3;
-}
-.robot-antenna {
-  width: 2px;
-  height: 6px;
-  background: var(--accent-cyan);
-  position: relative;
-}
-.robot-antenna::after {
-  content: '';
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent-emerald);
-  animation: antennaPulse 1.6s ease-in-out infinite;
-}
-.robot-head {
-  width: 26px;
-  height: 20px;
-  border-radius: 7px;
-  background: linear-gradient(145deg, #123041 0%, #0b1b26 100%);
-  border: 1.5px solid var(--accent-cyan);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  position: relative;
-  box-shadow: 0 0 8px rgba(6, 182, 212, 0.35);
-}
-.robot-eye {
-  width: 5px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--accent-emerald);
-  animation: robotBlink 4s linear infinite;
-}
-.robot-thinking .robot-eye {
-  background: var(--accent-amber);
-  animation: robotScan 0.9s ease-in-out infinite;
-}
-.robot-mouth {
-  position: absolute;
-  bottom: 2.5px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 8px;
-  height: 2px;
-  border-radius: 2px;
-  background: rgba(6, 182, 212, 0.6);
-}
-.robot-arm {
-  display: none;
-  position: absolute;
-  right: -7px;
-  top: 8px;
-  width: 3px;
-  height: 10px;
-  border-radius: 2px;
-  background: var(--accent-cyan);
-  transform-origin: top center;
-}
-.robot-mini {
-  transform: scale(0.62);
-  transform-origin: center;
-  margin: -4px 0;
-}
-.robot-mini.robot-dancing, .robot-mini.robot-thinking { transform-origin: 50% 90%; }
+.robot-mascot.robot-dancing .rb-body { animation: rbDance 2.2s ease-in-out infinite; }
+.robot-mascot.robot-thinking .rb-body { animation: rbThink 0.8s ease-in-out infinite; }
+.robot-mascot.robot-dancing .rb-shadow { animation: rbShadow 2.2s ease-in-out infinite; }
+.robot-mascot.robot-waving .rb-arm-r { animation: rbWave 0.7s ease-in-out 4; transform-box: fill-box; transform-origin: 50% 8%; }
+.robot-mascot .rb-arm-l { animation: rbSwingL 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 8%; }
+.robot-mascot .rb-arm-r { animation: rbSwingR 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 8%; }
+.robot-mascot.robot-waving .rb-arm-r { animation: rbWave 0.7s ease-in-out 4; }
 
-@keyframes robotDance {
-  0%, 100% { transform: rotate(-5deg) translateY(0); }
-  25% { transform: rotate(4deg) translateY(-2.5px); }
-  50% { transform: rotate(-4deg) translateY(0); }
-  75% { transform: rotate(5deg) translateY(-2px); }
+.rb-head { fill: #16324a; stroke: var(--accent-cyan); stroke-width: 1.6; }
+.rb-torso { fill: #122a3f; stroke: var(--accent-cyan); stroke-width: 1.4; }
+.rb-ear, .rb-foot { fill: #0e2233; stroke: var(--accent-cyan); stroke-width: 1.1; }
+.rb-arm { fill: #142c42; stroke: var(--accent-cyan); stroke-width: 1.1; }
+.rb-visor { fill: #050d16; stroke: rgba(6,182,212,0.45); stroke-width: 1; }
+.rb-eye { fill: var(--accent-emerald); filter: drop-shadow(0 0 2.5px var(--accent-emerald)); animation: rbBlink 4.2s linear infinite; transform-box: fill-box; transform-origin: center; }
+.robot-thinking .rb-eye { fill: var(--accent-amber); filter: drop-shadow(0 0 3px var(--accent-amber)); animation: rbScan 0.8s ease-in-out infinite; }
+.rb-mouth { stroke: rgba(6,182,212,0.9); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+.rb-core { fill: rgba(6,182,212,0.25); stroke: var(--accent-cyan); stroke-width: 1.2; animation: rbCorePulse 2.2s ease-in-out infinite; }
+.rb-antenna { stroke: var(--accent-cyan); stroke-width: 1.6; }
+.rb-antenna-light { fill: var(--accent-emerald); animation: antennaPulse 1.6s ease-in-out infinite; }
+.rb-shadow { fill: rgba(6,182,212,0.18); }
+
+@keyframes rbDance {
+  0%, 100% { transform: rotate(-6deg) translateY(0) scale(1, 1); }
+  20% { transform: rotate(5deg) translateY(-4px) scale(0.97, 1.04); }
+  40% { transform: rotate(-5deg) translateY(0) scale(1.04, 0.95); }
+  60% { transform: rotate(6deg) translateY(-4px) scale(0.97, 1.04); }
+  80% { transform: rotate(-4deg) translateY(0) scale(1.03, 0.96); }
 }
-@keyframes robotThink {
-  0%, 100% { transform: rotate(-8deg); }
-  50% { transform: rotate(8deg); }
+@keyframes rbThink {
+  0%, 100% { transform: rotate(-9deg) translateY(0); }
+  50% { transform: rotate(9deg) translateY(-1px); }
 }
-@keyframes robotBlink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95% { transform: scaleY(0.15); }
+@keyframes rbBlink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.12); }
 }
-@keyframes robotScan {
-  0%, 100% { transform: translateX(-1px) scaleY(0.8); }
-  50% { transform: translateX(1px) scaleY(0.8); }
+@keyframes rbScan {
+  0%, 100% { transform: translateX(-1.4px) scaleY(0.75); }
+  50% { transform: translateX(1.4px) scaleY(0.75); }
 }
-@keyframes robotWave {
+@keyframes rbSwingL {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(-12deg); }
+}
+@keyframes rbSwingR {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(12deg); }
+}
+@keyframes rbWave {
   0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-55deg); }
-  75% { transform: rotate(-30deg); }
+  30% { transform: rotate(-150deg); }
+  70% { transform: rotate(-110deg); }
+}
+@keyframes rbShadow {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  20%, 60% { transform: scaleX(0.82); opacity: 0.6; }
+}
+@keyframes rbCorePulse {
+  0%, 100% { fill: rgba(6,182,212,0.25); }
+  50% { fill: rgba(16,185,129,0.45); }
 }
 @keyframes antennaPulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 4px var(--accent-emerald); }
-  50% { opacity: 0.4; box-shadow: none; }
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 3px var(--accent-emerald)); }
+  50% { opacity: 0.35; filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .robot-avatar, .robot-eye, .robot-antenna::after, .robot-arm {
-    animation: none !important;
-  }
+  .robot-mascot, .robot-mascot * { animation: none !important; }
 }

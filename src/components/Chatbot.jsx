@@ -103,21 +103,34 @@ What would you like to know?`
 
 function RobotAvatar({ thinking = false, waving = false, mini = false }) {
   const cls = [
-    'robot-avatar',
+    'robot-mascot',
     thinking ? 'robot-thinking' : 'robot-dancing',
     waving ? 'robot-waving' : '',
     mini ? 'robot-mini' : '',
   ].filter(Boolean).join(' ');
   return (
-    <div className={cls} aria-hidden="true">
-      <div className="robot-antenna" />
-      <div className="robot-head">
-        <div className="robot-eye" />
-        <div className="robot-eye" />
-        <div className="robot-mouth" />
-        <div className="robot-arm" />
-      </div>
-    </div>
+    <svg className={cls} viewBox="0 0 64 74" width={mini ? 26 : 54} height={mini ? 30 : 62} aria-hidden="true">
+      <ellipse className="rb-shadow" cx="32" cy="70" rx="13" ry="3" />
+      <g className="rb-body">
+        <line className="rb-antenna" x1="32" y1="5" x2="32" y2="13" />
+        <circle className="rb-antenna-light" cx="32" cy="4.5" r="2.6" />
+        <rect className="rb-ear" x="10" y="21" width="4.5" height="10" rx="2.2" />
+        <rect className="rb-ear" x="49.5" y="21" width="4.5" height="10" rx="2.2" />
+        <rect className="rb-head" x="14" y="12" width="36" height="27" rx="10" />
+        <rect className="rb-visor" x="18.5" y="16.5" width="27" height="16" rx="7" />
+        <g className="rb-eyes">
+          <circle className="rb-eye" cx="26.5" cy="24.5" r="2.9" />
+          <circle className="rb-eye" cx="37.5" cy="24.5" r="2.9" />
+        </g>
+        <path className="rb-mouth" d="M28 29.5 q4 2.6 8 0" />
+        <rect className="rb-arm rb-arm-l" x="11" y="42" width="5.5" height="13" rx="2.7" />
+        <rect className="rb-arm rb-arm-r" x="47.5" y="42" width="5.5" height="13" rx="2.7" />
+        <rect className="rb-torso" x="20" y="40" width="24" height="21" rx="8" />
+        <circle className="rb-core" cx="32" cy="50" r="4" />
+        <rect className="rb-foot" x="22.5" y="61" width="8" height="5" rx="2.4" />
+        <rect className="rb-foot" x="33.5" y="61" width="8" height="5" rx="2.4" />
+      </g>
+    </svg>
   );
 }
 
@@ -540,25 +553,27 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
           z-index: 55;
         }
         .chatbot-trigger-btn {
-          width: 48px;
-          height: 48px;
-          border-radius: 50%;
-          background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-          border: 2px solid rgba(255, 255, 255, 0.25);
-          box-shadow: 0 6px 22px rgba(16, 185, 129, 0.4);
-          color: #03201a;
-          font-size: 1.15rem;
+          width: 60px;
+          height: 66px;
+          border-radius: 14px;
+          background: transparent;
+          border: none;
           display: flex;
-          align-items: center;
+          align-items: flex-end;
           justify-content: center;
           cursor: pointer;
           transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
           position: relative;
+          filter: drop-shadow(0 4px 10px rgba(6, 182, 212, 0.35));
+        }
+        .chatbot-trigger-btn:hover {
+          filter: drop-shadow(0 6px 16px rgba(16, 185, 129, 0.55));
+          transform: translateY(-2px);
         }
         .chatbot-online-dot {
           position: absolute;
-          top: -2px;
-          right: -2px;
+          top: 6px;
+          right: 2px;
           width: 12px;
           height: 12px;
           border-radius: 50%;
@@ -591,9 +606,8 @@ Feel free to ask about his **work history**, **skills**, **projects**, or [email
             right: 1.5rem;
           }
           .chatbot-trigger-btn {
-            width: 52px;
-            height: 52px;
-            font-size: 1.25rem;
+            width: 64px;
+            height: 70px;
           }
           .chatbot-window {
             bottom: 5.25rem;
