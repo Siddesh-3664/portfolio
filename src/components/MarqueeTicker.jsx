@@ -52,7 +52,7 @@ export default function MarqueeTicker() {
         .marquee-track {
           display: flex;
           width: max-content;
-          animation: marqueeScroll 35s linear infinite;
+          animation: marqueeScroll 60s linear infinite;
         }
         .marquee-track:hover {
           animation-play-state: paused;

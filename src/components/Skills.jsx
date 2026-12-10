@@ -14,10 +14,10 @@ const SKILL_CATEGORIES = [
     chips: [
       { label: 'Java (Core & Advanced)', highlight: 'emerald', bold: true, level: 'Primary Language' },
       { label: 'Spring Boot 3.x', highlight: 'emerald', bold: true, level: 'Microservices Core' },
-      { label: 'SQL (Query Optimization)', highlight: 'emerald', level: 'Advanced' },
-      { label: 'Spring Framework Core', highlight: 'emerald', level: 'Advanced' },
-      { label: 'RESTful Microservices', highlight: 'emerald', bold: true, level: 'Expert' },
-      { label: 'Distributed Systems Patterns', highlight: 'emerald', level: 'Advanced' },
+      { label: 'SQL (Query Optimization)', highlight: 'emerald', level: 'MySQL • PostgreSQL' },
+      { label: 'Spring Framework Core', highlight: 'emerald' },
+      { label: 'RESTful Microservices', highlight: 'emerald', bold: true, level: 'All Three Roles' },
+      { label: 'Distributed Systems Patterns', highlight: 'emerald' },
     ],
   },
   {
@@ -30,9 +30,9 @@ const SKILL_CATEGORIES = [
       { label: 'Apache Kafka', highlight: 'cyan', bold: true, level: 'Partitioned Queues' },
       { label: 'MQTT Protocol', highlight: 'cyan', bold: true, level: 'Vehicle Telemetry' },
       { label: 'Redis L2 Distributed Cache', highlight: 'cyan', bold: true, level: 'Distributed Caching' },
-      { label: 'Event-Driven Architecture', highlight: 'cyan', level: 'Advanced' },
-      { label: 'Automated Cron Schedulers', highlight: 'cyan', level: 'Advanced' },
-      { label: 'Durable Pub/Sub Streams', highlight: 'cyan', level: 'Advanced' },
+      { label: 'Event-Driven Architecture', highlight: 'cyan', level: 'Kafka-Based' },
+      { label: 'Automated Cron Schedulers', highlight: 'cyan', level: 'Bosch & Tata Elxsi' },
+      { label: 'Durable Pub/Sub Streams', highlight: 'cyan' },
     ],
   },
   {
@@ -43,11 +43,11 @@ const SKILL_CATEGORIES = [
     title: 'Databases & Storage Layers',
     chips: [
       { label: 'PostgreSQL', highlight: 'amber', bold: true, level: 'Primary RDBMS' },
-      { label: 'MySQL', highlight: 'amber', level: 'Advanced' },
+      { label: 'MySQL', highlight: 'amber', level: 'Bosch Migration' },
       { label: 'MongoDB', highlight: 'amber', level: 'Document Store' },
       { label: 'Apache Cassandra', highlight: 'amber', bold: true, level: 'Audit & Time-Series' },
       { label: 'Database Migration', highlight: 'amber', bold: true, level: 'MySQL ➔ Postgres' },
-      { label: 'Schema Indexing & Partitioning', highlight: 'amber', level: 'Advanced' },
+      { label: 'Schema Indexing & Partitioning', highlight: 'amber' },
     ],
   },
   {
@@ -87,10 +87,10 @@ const SKILL_CATEGORIES = [
     chips: [
       { label: 'Devin AI Engineering', highlight: 'purple', bold: true, level: 'Active Workflow' },
       { label: 'Windsurf IDE Toolchain', highlight: 'purple', bold: true, level: 'Active Workflow' },
-      { label: 'AWS API Gateway', highlight: 'purple', level: 'Intermediate' },
-      { label: 'AWS Cloud Fundamentals', highlight: 'purple', level: 'Working Knowledge' },
-      { label: 'Linux OS & Shell Scripting', highlight: 'purple', level: 'Advanced' },
-      { label: 'Git / GitHub CI & Maven', highlight: 'purple', level: 'Advanced' },
+      { label: 'AWS API Gateway', highlight: 'purple', level: 'Bosch Deployment' },
+      { label: 'AWS Cloud Fundamentals', highlight: 'purple' },
+      { label: 'Linux OS & Shell Scripting', highlight: 'purple' },
+      { label: 'Git / GitHub CI & Maven', highlight: 'purple' },
     ],
   },
 ];
@@ -214,7 +214,7 @@ export default function Skills() {
                     >
                       <span style={{ fontWeight: c.bold ? 700 : 500 }}>{c.label}</span>
                       {c.level && (
-                        <span style={{ fontSize: '0.58rem', opacity: 0.75, fontFamily: 'var(--font-mono)' }}>
+                        <span style={{ fontSize: '0.66rem', opacity: 0.75, fontFamily: 'var(--font-mono)' }}>
                           {c.level}
                         </span>
                       )}

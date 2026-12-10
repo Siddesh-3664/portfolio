@@ -15,7 +15,7 @@ export default function BackgroundCanvas() {
     let height = (canvas.height = window.innerHeight);
 
     // Dynamic particle constellation system
-    const particleCount = Math.min(Math.floor((width * height) / 18000), 65);
+    const particleCount = Math.min(Math.floor((width * height) / 30000), 40);
     const particles = [];
     const colors = [
       'rgba(16, 185, 129, ',  // Emerald
